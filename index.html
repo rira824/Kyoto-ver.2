@@ -1,0 +1,3095 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>共通テスト成功シート｜分野・時間・反省メモ分析対応</title>
+
+  <!-- iOS PWA / ホーム画面追加用メタタグ -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="共テ成功シート">
+  <meta name="theme-color" content="#0f172a">
+
+  <!-- SVGデータURIによるApple Touch Icon -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230f172a'/%3E%3Crect x='14' y='14' width='152' height='152' rx='28' fill='none' stroke='%233b82f6' stroke-width='4' stroke-opacity='0.7'/%3E%3Cpath d='M42 124 L74 92 L102 108 L138 56' fill='none' stroke='%2310b981' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='138' cy='56' r='8' fill='%23f59e0b'/%3E%3Ctext x='90' y='152' font-family='sans-serif' font-size='22' font-weight='bold' fill='%23f8fafc' text-anchor='middle'%3E780%2B%3C/text%3E%3C/svg%3E">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ['Inter', 'Noto Sans JP', 'sans-serif'] },
+            colors: {
+              navy: { 950: '#0a0f1e', 900: '#0f172a', 800: '#1e293b', 700: '#334155' }
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <!-- Chart.js v4 & Lucide Icons CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    :root {
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    .pt-safe { padding-top: calc(var(--sat) + 0.75rem); }
+    .pb-safe-nav { padding-bottom: calc(var(--sab) + 6rem); }
+    .bottom-nav-safe { padding-bottom: calc(var(--sab) + 0.35rem); }
+
+    /* iOS Safari 自動ズーム防止（input/select/textareaは16px以上） */
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+    @media (min-width: 640px) {
+      input.sm-compact, select.sm-compact, textarea.sm-compact {
+        font-size: 13px !important;
+      }
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] { -moz-appearance: textfield; }
+
+    .sheet-scroll::-webkit-scrollbar { height: 6px; }
+    .sheet-scroll::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 9999px; }
+    .sheet-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes slideUp {
+      from { transform: translateY(16px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up { animation: slideUp 0.18s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== ヘッダー＆サマリーバー ==================== -->
+  <header class="bg-navy-900 text-white pt-safe pb-3.5 px-3 sm:px-4 shadow-md sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto">
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="inline-block w-2 h-2 rounded-full bg-blue-400 shrink-0"></span>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white truncate">共通テスト成功シート</h1>
+          </div>
+          <p id="header-school-sub" class="text-[11px] text-slate-400 font-medium truncate">東京科学大（情報理工）志望・新課程理系</p>
+        </div>
+        <div class="bg-navy-800 border border-slate-700 rounded-xl px-2.5 py-1.5 text-right shrink-0">
+          <div class="text-[10px] text-slate-400 leading-none mb-0.5">本番まで</div>
+          <div class="text-sm font-extrabold text-amber-400 leading-none">あと <span id="countdown-days">--</span> 日</div>
+        </div>
+      </div>
+
+      <!-- 確固たる決意バナー -->
+      <div id="determination-banner" class="mb-2.5 bg-navy-800/90 border-l-4 border-blue-400 rounded-r-xl px-3 py-1.5 text-[11px] text-slate-200 leading-relaxed hidden">
+        <span class="font-bold text-blue-300 mr-1">決意:</span>
+        <span id="determination-text"></span>
+      </div>
+
+      <!-- サマリーKPI 4項目（375px幅でも崩れない設計） -->
+      <div class="grid grid-cols-4 gap-1.5 sm:gap-2">
+        <div class="bg-navy-800 rounded-xl p-2 border border-slate-700/80 min-w-0">
+          <div class="text-[10px] text-slate-400 truncate">演習回数</div>
+          <div class="text-xs sm:text-sm font-extrabold text-white mt-0.5 truncate">
+            <span id="kpi-count">0</span><span class="text-[10px] font-normal text-slate-400">/<span id="kpi-target-count">10</span></span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-700 rounded-full overflow-hidden mt-1">
+            <div id="kpi-count-bar" class="h-full bg-blue-400 rounded-full transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div class="bg-navy-800 rounded-xl p-2 border border-slate-700/80 min-w-0">
+          <div class="text-[10px] text-slate-400 truncate">現在最高点</div>
+          <div id="kpi-best-score" class="text-xs sm:text-sm font-extrabold text-emerald-400 mt-0.5 truncate">--<span class="text-[10px] font-normal text-slate-400">点</span></div>
+          <div class="text-[9px] text-slate-400 mt-0.5 truncate">目標 <span id="kpi-target-label">855</span></div>
+        </div>
+
+        <div class="bg-navy-800 rounded-xl p-2 border border-slate-700/80 min-w-0">
+          <div class="text-[10px] text-slate-400 truncate">足切り(<span id="kpi-cutoff-label">780</span>)</div>
+          <div id="kpi-latest-score" class="text-xs sm:text-sm font-extrabold text-white mt-0.5 truncate">--<span class="text-[10px] font-normal text-slate-400">点</span></div>
+          <div id="kpi-cutoff-badge" class="inline-block max-w-full truncate text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-700 text-slate-300 mt-0.5">未記録</div>
+        </div>
+
+        <div class="bg-navy-800 rounded-xl p-2 border border-slate-700/80 min-w-0">
+          <div class="text-[10px] text-slate-400 truncate">目標との差</div>
+          <div id="kpi-target-diff" class="text-xs sm:text-sm font-extrabold text-amber-400 mt-0.5 truncate">--</div>
+          <div class="text-[9px] text-slate-400 mt-0.5 truncate">最新回</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== メインコンテンツ ==================== -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-4 pt-3.5 pb-safe-nav">
+
+    <!-- ========== タブ1：シート（記録表） ========== -->
+    <section id="tab-sheet" class="tab-panel space-y-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="inline-flex bg-slate-200 p-1 rounded-xl">
+          <button type="button" id="btn-view-table" data-action="set-sheet-view" data-val="table" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-navy-900 shadow-sm flex items-center gap-1.5">
+            <i data-lucide="table-2" class="w-3.5 h-3.5"></i> 一覧表
+          </button>
+          <button type="button" id="btn-view-card" data-action="set-sheet-view" data-val="card" class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 flex items-center gap-1.5">
+            <i data-lucide="layout-list" class="w-3.5 h-3.5"></i> カード
+          </button>
+        </div>
+
+        <button type="button" data-action="open-record-modal" class="bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shadow-md flex items-center gap-1.5 transition">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i> 演習を記録
+        </button>
+      </div>
+
+      <!-- 全科目完了回 AI分析クイックバー -->
+      <div id="sheet-ai-banner" class="hidden bg-gradient-to-r from-indigo-600 to-blue-600 text-white rounded-2xl p-3 shadow-md flex items-center justify-between gap-2.5">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 text-[10px] font-bold text-indigo-100">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0"></i>
+            <span class="truncate">全科目入力完了・AI分析プロンプト作成OK</span>
+          </div>
+          <div id="sheet-ai-banner-title" class="text-xs font-extrabold truncate mt-0.5"></div>
+        </div>
+        <button type="button" id="sheet-ai-banner-btn" data-action="open-ai-prompt" data-id="" class="bg-white text-indigo-700 hover:bg-indigo-50 active:scale-95 text-[11px] font-extrabold px-3 py-2 rounded-xl shadow-sm shrink-0 flex items-center gap-1 transition">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i> 分析プロンプト
+        </button>
+      </div>
+
+      <!-- 空状態 -->
+      <div id="sheet-empty" class="hidden bg-white rounded-2xl p-6 text-center border border-slate-200 shadow-sm">
+        <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-3 text-blue-600">
+          <i data-lucide="clipboard-pen" class="w-6 h-6"></i>
+        </div>
+        <h2 class="text-sm font-bold text-navy-900 mb-1">まだ演習記録がありません</h2>
+        <p class="text-xs text-slate-500 mb-4 leading-relaxed">
+          過去問や予想問題パックを解いたら記録しましょう。<br>
+          大問ごとの分野・所要時間・反省メモまで記録すると自動で分析されます。
+        </p>
+        <div class="flex flex-wrap justify-center gap-2">
+          <button type="button" data-action="open-record-modal" class="bg-navy-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm">
+            ＋ 最初の演習を記録
+          </button>
+        </div>
+      </div>
+
+      <!-- 一覧表ビュー -->
+      <div id="sheet-table-container" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold text-navy-900 truncate">定点チェック一覧（列タップで詳細・AI分析）</span>
+          <span class="text-[10px] text-slate-500 shrink-0">横スクロール可 →</span>
+        </div>
+        <div class="overflow-x-auto sheet-scroll">
+          <table class="w-full border-collapse text-xs" id="sheet-table"></table>
+        </div>
+      </div>
+
+      <!-- カードビュー -->
+      <div id="sheet-card-container" class="hidden space-y-2.5"></div>
+    </section>
+
+    <!-- ========== タブ2：分析 ========== -->
+    <section id="tab-analysis" class="tab-panel hidden space-y-3.5">
+      <!-- サブタブ切替（3タブ均等・高さ＆中央揃え統一） -->
+      <div class="grid grid-cols-3 gap-1 bg-slate-200 p-1 rounded-xl">
+        <button type="button" id="subtab-btn-trend" data-action="set-analysis-subtab" data-val="trend" class="flex items-center justify-center text-center leading-tight py-2 px-1 rounded-lg text-xs font-bold transition bg-white text-navy-900 shadow-sm">
+          推移・急務
+        </button>
+        <button type="button" id="subtab-btn-topic" data-action="set-analysis-subtab" data-val="topic" class="flex items-center justify-center text-center leading-tight py-2 px-1 rounded-lg text-xs font-bold transition text-slate-600">
+          分野・時間
+        </button>
+        <button type="button" id="subtab-btn-memo" data-action="set-analysis-subtab" data-val="memo" class="flex items-center justify-center text-center leading-tight py-2 px-1 rounded-lg text-xs font-bold transition text-slate-600">
+          本番前まとめ
+        </button>
+      </div>
+
+      <!-- サブタブA：推移・急務 -->
+      <div id="analysis-sub-trend" class="space-y-3.5">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm font-bold text-navy-900 flex items-center gap-1.5">
+                <i data-lucide="trending-up" class="w-4 h-4 text-blue-600"></i> 得点推移グラフ
+              </h2>
+              <p class="text-[11px] text-slate-500">目標ライン（金）・足切りライン（赤）</p>
+            </div>
+            <select id="chart-subject-filter" data-action="change-trend-filter" class="sm-compact text-xs font-bold bg-slate-100 border border-slate-200 rounded-xl px-3 py-1.5 text-navy-900"></select>
+          </div>
+          <div class="relative w-full h-64 sm:h-72">
+            <canvas id="scoreChart"></canvas>
+            <div id="chart-empty-msg" class="hidden absolute inset-0 flex items-center justify-center text-xs text-slate-400 bg-slate-50/80 rounded-xl">
+              記録を追加すると推移グラフが表示されます
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <h2 class="text-sm font-bold text-navy-900 flex items-center gap-1.5 mb-1">
+            <i data-lucide="flame" class="w-4 h-4 text-rose-500"></i> 今すぐ伸ばすべき「急務科目」
+          </h2>
+          <p class="text-[11px] text-slate-500 mb-3">直近3回平均と目標点のギャップが大きい順</p>
+          <div id="urgent-subjects-list" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- サブタブB：分野・時間 -->
+      <div id="analysis-sub-topic" class="hidden space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-white rounded-2xl p-3.5 border border-rose-200 shadow-sm">
+            <h3 class="text-xs font-extrabold text-rose-700 flex items-center gap-1.5 mb-2">
+              <span>🔴</span> 最優先で潰すべき弱点分野 TOP5
+            </h3>
+            <div id="top-weak-topics" class="space-y-1.5"></div>
+          </div>
+          <div class="bg-white rounded-2xl p-3.5 border border-amber-200 shadow-sm">
+            <h3 class="text-xs font-extrabold text-amber-700 flex items-center gap-1.5 mb-2">
+              <span>⏱</span> 時間オーバー注意分野 TOP5
+            </h3>
+            <div id="top-slow-topics" class="space-y-1.5"></div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm space-y-3">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 mb-1">科目フィルター</label>
+              <select id="topic-subject-filter" data-action="change-topic-filter" class="sm-compact w-full bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-2 font-bold text-navy-900"></select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 mb-1">並び替え</label>
+              <select id="topic-sort-filter" data-action="change-topic-filter" class="sm-compact w-full bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-2 font-bold text-navy-900">
+                <option value="weak">苦手順（得点率低い順）</option>
+                <option value="strong">得意順（得点率高い順）</option>
+                <option value="slow">時間超過順（目安比＋順）</option>
+                <option value="order">出題順（デフォルト順）</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="topic-chart-wrapper" class="hidden pt-2 border-t border-slate-100">
+            <div class="text-[11px] font-bold text-navy-900 mb-2">分野別 平均得点率（%）（緑85%以上 / 橙70-84% / 赤70%未満）</div>
+            <div class="relative w-full h-56 sm:h-64">
+              <canvas id="topicBarChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div id="topic-cards-list" class="space-y-2.5"></div>
+      </div>
+
+      <!-- サブタブC：本番前まとめ（反省メモ原文集約・3カテゴリ自動分類） -->
+      <div id="analysis-sub-memo" class="hidden space-y-3.5">
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <h2 class="text-sm font-extrabold text-navy-900 flex items-center gap-1.5">
+                <i data-lucide="book-open-check" class="w-4 h-4 text-indigo-600 shrink-0"></i>
+                <span class="truncate">本番前まとめ（反省メモ集約）</span>
+              </h2>
+              <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">記録した反省メモの原文のみを3分類。演習・本番直前の確認用に。</p>
+            </div>
+            <button type="button" data-action="copy-memo-ai-prompt" class="bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-[11px] font-extrabold px-2.5 py-2 rounded-xl shadow-sm shrink-0 flex items-center gap-1 transition">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AI整理コピー
+            </button>
+          </div>
+
+          <!-- 科目フィルター（横スクロールピル・件数バッジ付き） -->
+          <div id="memo-subject-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+          <!-- 状態フィルタ＆一括チェック解除 -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="memo-filter-pinned" data-action="toggle-memo-filter" data-val="pinned" class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl border bg-slate-50 text-slate-600 border-slate-200 transition">
+                ★ 重要のみ
+              </button>
+              <button type="button" id="memo-filter-unchecked" data-action="toggle-memo-filter" data-val="unchecked" class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl border bg-slate-50 text-slate-600 border-slate-200 transition">
+                ☐ 未チェックのみ
+              </button>
+            </div>
+            <button type="button" data-action="reset-memo-checks" class="text-[11px] font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 px-2.5 py-1.5 rounded-xl transition">
+              チェック全解除
+            </button>
+          </div>
+
+          <!-- 非表示メモ復元バー -->
+          <div id="memo-hidden-bar" class="hidden flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-[11px] text-slate-500">
+            <span id="memo-hidden-count-text">非表示のメモがあります</span>
+            <button type="button" data-action="restore-hidden-memos" class="font-bold text-blue-600 hover:underline">すべて再表示</button>
+          </div>
+        </div>
+
+        <!-- 科目別 反省メモ3カテゴリ一覧 -->
+        <div id="memo-summary-container" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ========== タブ3：弱点・計画 ========== -->
+    <section id="tab-plan" class="tab-panel hidden space-y-3.5">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="min-w-0">
+            <h2 class="text-sm font-bold text-navy-900 flex items-center gap-1.5">
+              <i data-lucide="target" class="w-4 h-4 text-rose-500 shrink-0"></i> 弱点克服リスト（復習3ステップ）
+            </h2>
+            <p class="text-[11px] text-slate-500">①「?」確認 → ②解説熟読 → ③参考書・教科書で穴埋め</p>
+          </div>
+          <select id="weakness-filter" data-action="change-weakness-filter" class="sm-compact bg-slate-100 border border-slate-200 rounded-lg px-2 py-1 font-bold text-navy-900 shrink-0">
+            <option value="active">未克服のみ</option>
+            <option value="all">すべて表示</option>
+          </select>
+        </div>
+
+        <form id="weakness-form" data-action="add-weakness" class="flex flex-col sm:flex-row gap-2 mb-3.5 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+          <select id="weakness-subject" class="sm-compact bg-white border border-slate-200 rounded-lg px-2.5 py-2 font-bold text-navy-900 sm:w-32"></select>
+          <input type="text" id="weakness-topic" placeholder="分野・単元やミス内容を入力..." required class="sm-compact flex-1 bg-white border border-slate-200 rounded-lg px-3 py-2">
+          <button type="submit" class="bg-navy-900 text-white text-xs font-bold px-4 py-2.5 rounded-lg shrink-0 active:scale-95 transition">追加</button>
+        </form>
+
+        <div id="weakness-list" class="space-y-2.5"></div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm font-bold text-navy-900 flex items-center gap-1.5">
+              <i data-lucide="check-square" class="w-4 h-4 text-emerald-600"></i> 学習計画・毎日チェックリスト
+            </h2>
+            <p class="text-[11px] text-slate-500">演習順序・物理単ジャン・直前期ルール</p>
+          </div>
+          <button type="button" data-action="reset-daily-checks" class="text-[11px] font-bold text-slate-500 bg-slate-100 px-2.5 py-1.5 rounded-lg shrink-0">全解除</button>
+        </div>
+
+        <form id="checklist-form" data-action="add-checklist" class="flex gap-2 mb-3">
+          <input type="text" id="checklist-input" placeholder="新しい習慣・計画を追加..." required class="sm-compact flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+          <button type="submit" class="bg-navy-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl shrink-0">追加</button>
+        </form>
+
+        <div id="checklist-container" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ========== タブ4：目標・設定 ========== -->
+    <section id="tab-settings" class="tab-panel hidden space-y-3.5">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-navy-900 flex items-center gap-1.5">
+            <i data-lucide="award" class="w-4 h-4 text-amber-500"></i> 其の一：確固たる決意
+          </h2>
+          <label class="flex items-center gap-1.5 text-xs font-medium text-slate-600 cursor-pointer">
+            <input type="checkbox" id="setting-show-banner" data-action="save-settings-auto" class="rounded w-4 h-4">
+            トップに表示
+          </label>
+        </div>
+        <textarea id="setting-determination" rows="2" data-action="save-settings-auto" class="sm-compact w-full bg-slate-50 border border-slate-200 rounded-xl p-3 leading-relaxed"></textarea>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+        <h2 class="text-sm font-bold text-navy-900 flex items-center gap-1.5">
+          <i data-lucide="sliders" class="w-4 h-4 text-blue-600"></i> 志望校・社会科目・基準設定
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">志望校・学部</label>
+            <input type="text" id="setting-school" data-action="save-settings-auto" class="sm-compact w-full font-bold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">選択する社会科目（分野プリセット連動）</label>
+            <select id="setting-social-type" data-action="change-social-subject" class="sm-compact w-full font-bold bg-blue-50 border border-blue-200 text-navy-900 rounded-xl px-3 py-2">
+              <option value="pub_pe">公共・政治経済</option>
+              <option value="pub_eth">公共・倫理</option>
+              <option value="geo">地理総合・地理探究</option>
+              <option value="jp_hist">歴史総合・日本史探究</option>
+              <option value="w_hist">歴史総合・世界史探究</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">足切りライン</label>
+            <input type="number" id="setting-cutoff" data-action="save-settings-auto" class="sm-compact w-full font-bold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-rose-600">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">目標演習回数</label>
+            <input type="number" id="setting-target-count" data-action="save-settings-auto" class="sm-compact w-full font-bold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">本番日</label>
+            <input type="date" id="setting-target-date" data-action="save-settings-auto" class="sm-compact w-full font-bold bg-slate-50 border border-slate-200 rounded-xl px-2 py-2">
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-navy-900">科目別目標点（9科目・1000点満点）</h2>
+          <div class="text-xs font-extrabold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-200 shrink-0">
+            目標: <span id="setting-total-target">855</span> / <span id="setting-total-max">1000</span>点
+          </div>
+        </div>
+        <div id="setting-subjects-list" class="space-y-1.5"></div>
+        <button type="button" data-action="save-settings-manual" class="w-full bg-navy-900 text-white text-xs font-bold py-2.5 rounded-xl shadow-sm active:scale-95 transition">
+          目標点・設定を保存
+        </button>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+        <h2 class="text-sm font-bold text-navy-900 flex items-center gap-1.5">
+          <i data-lucide="database" class="w-4 h-4 text-emerald-600"></i> データ管理・バックアップ
+        </h2>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-[11px] text-amber-900 leading-relaxed">
+          旧バージョンのJSONバックアップもそのまま復元できます。iPhoneではSafariとホーム画面アプリの保存領域が別のため、移行時は「JSONコピー」をご利用ください。
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-action="copy-backup-json" class="bg-slate-100 hover:bg-slate-200 text-navy-900 text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> JSONコピー
+          </button>
+          <button type="button" data-action="download-backup-json" class="bg-slate-100 hover:bg-slate-200 text-navy-900 text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> ファイル保存
+          </button>
+          <button type="button" data-action="open-import-modal" class="bg-navy-900 text-white text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 col-span-2">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i> JSONデータ復元
+          </button>
+        </div>
+        <button type="button" data-action="confirm-reset-all" class="w-full text-rose-600 hover:bg-rose-50 text-xs font-bold py-2.5 rounded-xl border border-rose-200 transition">
+          全データを初期化（初期データに戻す）
+        </button>
+      </div>
+
+      <div class="bg-navy-900 text-white rounded-2xl p-4 shadow-sm space-y-2">
+        <h2 class="text-sm font-bold flex items-center gap-1.5 text-blue-300">
+          <i data-lucide="smartphone" class="w-4 h-4"></i> iPhoneホーム画面への追加手順
+        </h2>
+        <ol class="text-xs text-slate-300 space-y-1 list-decimal list-inside leading-relaxed">
+          <li>このページを <strong>Safari</strong> で開きます。</li>
+          <li>画面下部の <strong>共有アイコン（□に↑）</strong> をタップします。</li>
+          <li><strong>「ホーム画面に追加」</strong> を選び、「Web Appとして開く」をオンにして追加します。</li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== ボトムナビゲーション ==================== -->
+  <nav class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 z-30 bottom-nav-safe">
+    <div class="max-w-4xl mx-auto grid grid-cols-4">
+      <button type="button" id="nav-sheet" data-action="switch-tab" data-val="sheet" class="nav-btn flex flex-col items-center justify-center py-2 text-blue-600">
+        <i data-lucide="table-properties" class="w-5 h-5 mb-0.5"></i>
+        <span class="text-[10px] font-bold">シート</span>
+      </button>
+      <button type="button" id="nav-analysis" data-action="switch-tab" data-val="analysis" class="nav-btn flex flex-col items-center justify-center py-2 text-slate-400">
+        <i data-lucide="bar-chart-3" class="w-5 h-5 mb-0.5"></i>
+        <span class="text-[10px] font-bold">分析</span>
+      </button>
+      <button type="button" id="nav-plan" data-action="switch-tab" data-val="plan" class="nav-btn flex flex-col items-center justify-center py-2 text-slate-400">
+        <i data-lucide="list-checks" class="w-5 h-5 mb-0.5"></i>
+        <span class="text-[10px] font-bold">弱点・計画</span>
+      </button>
+      <button type="button" id="nav-settings" data-action="switch-tab" data-val="settings" class="nav-btn flex flex-col items-center justify-center py-2 text-slate-400">
+        <i data-lucide="settings" class="w-5 h-5 mb-0.5"></i>
+        <span class="text-[10px] font-bold">目標・設定</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== モーダル1：演習記録・編集 ==================== -->
+  <div id="modal-record" class="fixed inset-0 bg-navy-950/60 backdrop-blur-sm z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-2xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden animate-slide-up shadow-2xl">
+      <div class="bg-navy-900 text-white px-4 py-3 flex items-center justify-between shrink-0">
+        <h3 id="modal-record-title" class="text-sm font-extrabold">演習結果を記録</h3>
+        <button type="button" data-action="close-modal" data-val="modal-record" class="p-1 text-slate-300 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="bg-slate-100 border-b border-slate-200 px-4 py-2 flex items-center justify-between text-xs shrink-0">
+        <div>
+          <span class="text-slate-500 font-medium">合計:</span>
+          <span id="form-live-total" class="text-base font-extrabold text-navy-900 ml-1">0</span>
+          <span class="text-slate-500">/ <span id="form-live-max">1000</span></span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span id="form-live-cutoff" class="font-bold px-2 py-0.5 rounded-md bg-rose-100 text-rose-700">足切 -780</span>
+          <span id="form-live-target" class="font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">目標 -855</span>
+        </div>
+      </div>
+
+      <form id="record-form" data-action="save-record" class="flex-1 min-h-0 flex flex-col">
+        <div class="flex-1 min-h-0 overflow-y-auto p-3.5 sm:p-4 space-y-3.5">
+          <input type="hidden" id="rec-id">
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">実施日</label>
+              <input type="date" id="rec-date" required class="sm-compact w-full font-bold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">種別タグ</label>
+              <select id="rec-tag" class="sm-compact w-full font-bold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2">
+                <option value="過去問">過去問</option>
+                <option value="Z会">Z会</option>
+                <option value="駿台">駿台</option>
+                <option value="河合">河合</option>
+                <option value="代ゼミ">代ゼミ</option>
+                <option value="パワーマックス">パワーマックス</option>
+                <option value="模試">模試</option>
+                <option value="2回目演習">2回目演習（-10分等）</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">演習名・問題セット名</label>
+            <input type="text" id="rec-material" required placeholder="例：2025年度 共通テスト本試" class="sm-compact w-full font-bold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 mb-1.5">
+            <div class="flex flex-wrap gap-1" id="material-chips"></div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-[11px] font-bold text-slate-600">科目別得点・分野内訳・大問別時間</label>
+              <span class="text-[10px] text-slate-400">分野入力で自動合計</span>
+            </div>
+            <div id="form-subjects-container" class="space-y-2.5"></div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">総合メモ・次回の演習に向けて</label>
+            <textarea id="rec-overall-memo" rows="2" placeholder="全体の手応え、時間配分の反省、次回最優先で潰す穴..." class="sm-compact w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5"></textarea>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-200 p-3 bg-slate-50 shrink-0">
+          <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold py-3 rounded-2xl shadow-md active:scale-[0.99] transition">
+            記録を保存する
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== モーダル2：詳細シート ==================== -->
+  <div id="modal-detail" class="fixed inset-0 bg-navy-950/60 backdrop-blur-sm z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-2xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden animate-slide-up shadow-2xl">
+      <div class="bg-navy-900 text-white px-4 py-3 flex items-center justify-between shrink-0">
+        <div class="min-w-0 pr-2">
+          <h3 id="detail-title" class="text-sm font-extrabold truncate">演習詳細シート</h3>
+          <p id="detail-subtitle" class="text-[11px] text-slate-400 truncate"></p>
+        </div>
+        <button type="button" data-action="close-modal" data-val="modal-detail" class="p-1 text-slate-300 hover:text-white shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="detail-body" class="flex-1 min-h-0 overflow-y-auto p-3.5 sm:p-4 space-y-3.5"></div>
+
+      <div class="border-t border-slate-200 p-3 bg-slate-50 flex items-center justify-between gap-2 shrink-0">
+        <button type="button" id="detail-btn-delete" data-action="delete-record" data-id="" class="text-rose-600 hover:bg-rose-50 text-xs font-bold px-3 py-2.5 rounded-xl flex items-center gap-1">
+          <i data-lucide="trash-2" class="w-4 h-4"></i> 削除
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" id="detail-btn-ai" data-action="open-ai-prompt-from-detail" data-id="" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 shadow-sm transition">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AI分析プロンプト
+          </button>
+          <button type="button" id="detail-btn-edit" data-action="edit-record" data-id="" class="bg-navy-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5 shadow-sm">
+            <i data-lucide="pencil" class="w-3.5 h-3.5"></i> 編集
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== モーダル3：AI分析用プロンプト作成 ==================== -->
+  <div id="modal-ai-prompt" class="fixed inset-0 bg-navy-950/60 backdrop-blur-sm z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-2xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden animate-slide-up shadow-2xl">
+      <div class="bg-gradient-to-r from-indigo-700 to-blue-700 text-white px-4 py-3 flex items-center justify-between shrink-0">
+        <div class="min-w-0 pr-2">
+          <h3 class="text-sm font-extrabold flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i> AI分析プロンプト作成
+          </h3>
+          <p id="ai-prompt-subtitle" class="text-[11px] text-indigo-100 mt-0.5 truncate"></p>
+        </div>
+        <button type="button" data-action="close-modal" data-val="modal-ai-prompt" class="p-1 text-indigo-100 hover:text-white shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="flex-1 min-h-0 overflow-y-auto p-3.5 sm:p-4 space-y-3">
+        <input type="hidden" id="ai-prompt-rec-id">
+
+        <div class="space-y-1.5">
+          <label class="block text-[11px] font-bold text-slate-600">問題の難易度感（タップでプロンプトに反映）</label>
+          <div id="ai-difficulty-chips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">AIに伝える補足メモ（任意・1行）</label>
+          <input type="text" id="ai-prompt-note" data-action="refresh-ai-prompt" placeholder="例：代ゼミ白パックはかなり易化。時間配分と弱点分野の優先復習を教えて" class="sm-compact w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+        </div>
+
+        <div class="flex flex-wrap gap-3 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+          <label class="flex items-center gap-1.5 text-xs font-bold text-slate-700 cursor-pointer">
+            <input type="checkbox" id="ai-opt-compare" data-action="refresh-ai-prompt" class="rounded w-4 h-4 text-indigo-600">
+            過去の全科目完了回と比較を含める
+          </label>
+          <label class="flex items-center gap-1.5 text-xs font-bold text-slate-700 cursor-pointer">
+            <input type="checkbox" id="ai-opt-weakness" data-action="refresh-ai-prompt" class="rounded w-4 h-4 text-indigo-600">
+            未克服の弱点リストを含める
+          </label>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-[11px] font-bold text-slate-600">生成されたプロンプト（そのままAIに貼り付け）</label>
+            <span id="ai-prompt-chars" class="text-[10px] text-slate-400"></span>
+          </div>
+          <textarea id="ai-prompt-output" rows="11" class="sm-compact w-full font-mono text-xs bg-slate-900 text-slate-100 border border-slate-700 rounded-2xl p-3 leading-relaxed"></textarea>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-200 p-3 bg-slate-50 flex items-center justify-between gap-2 shrink-0">
+        <button type="button" data-action="close-modal" data-val="modal-ai-prompt" class="px-4 py-2.5 text-xs font-bold text-slate-600 bg-slate-200/80 rounded-xl">閉じる</button>
+        <button type="button" data-action="copy-ai-prompt" class="flex-1 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-xs font-extrabold py-3 px-4 rounded-xl shadow-md flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="copy" class="w-4 h-4"></i> プロンプトをコピーしてAIへ送る
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== モーダル4：データ復元 ==================== -->
+  <div id="modal-import" class="fixed inset-0 bg-navy-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md max-h-[90vh] rounded-3xl flex flex-col overflow-hidden shadow-2xl animate-slide-up">
+      <div class="bg-navy-900 text-white px-4 py-3 flex items-center justify-between shrink-0">
+        <h3 class="text-sm font-bold">バックアップデータの復元</h3>
+        <button type="button" data-action="close-modal" data-val="modal-import" class="text-slate-300 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="flex-1 min-h-0 overflow-y-auto p-4 space-y-3">
+        <p class="text-xs text-slate-600">JSONテキストを貼り付けるか、ファイルを選択してください（旧バージョン形式にも対応）。</p>
+        <input type="file" id="import-file" data-action="import-file-change" accept=".json,application/json" class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-slate-100 file:text-navy-900">
+        <textarea id="import-textarea" rows="5" placeholder='{"settings": ...}' class="sm-compact w-full font-mono bg-slate-50 border border-slate-200 rounded-xl p-2.5"></textarea>
+      </div>
+      <div class="border-t border-slate-200 p-3 bg-slate-50 flex justify-end gap-2 shrink-0">
+        <button type="button" data-action="close-modal" data-val="modal-import" class="px-4 py-2 text-xs font-bold text-slate-600 bg-slate-200/80 rounded-xl">キャンセル</button>
+        <button type="button" data-action="execute-import-json" class="px-4 py-2 text-xs font-bold text-white bg-navy-900 rounded-xl">復元を実行</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 確認ダイアログ & トースト ==================== -->
+  <div id="modal-confirm" class="fixed inset-0 bg-navy-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl animate-slide-up space-y-4">
+      <h3 id="confirm-title" class="text-sm font-extrabold text-navy-900">確認</h3>
+      <p id="confirm-message" class="text-xs text-slate-600 leading-relaxed"></p>
+      <div class="flex justify-end gap-2">
+        <button type="button" data-action="close-modal" data-val="modal-confirm" class="px-4 py-2 text-xs font-bold text-slate-600 bg-slate-100 rounded-xl">キャンセル</button>
+        <button type="button" id="confirm-ok-btn" data-action="confirm-ok" class="px-4 py-2 text-xs font-bold text-white bg-rose-600 rounded-xl">実行する</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-navy-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl border border-slate-700 opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-2 max-w-[92vw]">
+    <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toast-msg" class="truncate">保存しました</span>
+  </div>
+
+  <!-- ==================== アプリケーションロジック ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'kyotsu_success_sheet_v1';
+
+      // ==================== プリセット定義 ====================
+      const SOCIAL_PRESETS = {
+        pub_pe: {
+          name: '公共・政経',
+          timeLimit: 60,
+          topics: ['公共・倫理参画', '公共・法政治経済', '政治・憲法統治', '経済・市場金融財政', '国際政治経済', '現代社会の諸課題'],
+          questions: [
+            { qName: '第1問', topic: '公共・倫理参画', max: 12, targetTime: 8 },
+            { qName: '第2問', topic: '公共・法政治経済', max: 13, targetTime: 8 },
+            { qName: '第3問', topic: '政治・憲法統治', max: 19, targetTime: 11 },
+            { qName: '第4問', topic: '経済・市場金融財政', max: 19, targetTime: 11 },
+            { qName: '第5問', topic: '国際政治経済', max: 18, targetTime: 11 },
+            { qName: '第6問', topic: '現代社会の諸課題', max: 19, targetTime: 11 }
+          ]
+        },
+        pub_eth: {
+          name: '公共・倫理',
+          timeLimit: 60,
+          topics: ['公共・倫理参画', '公共・現代社会の課題', '源流思想（ギリシャ・宗教）', '西洋近現代思想', '日本の思想', '現代の倫理的課題'],
+          questions: [
+            { qName: '第1問', topic: '公共・倫理参画', max: 12, targetTime: 8 },
+            { qName: '第2問', topic: '公共・現代社会の課題', max: 13, targetTime: 8 },
+            { qName: '第3問', topic: '源流思想（ギリシャ・宗教）', max: 19, targetTime: 11 },
+            { qName: '第4問', topic: '西洋近現代思想', max: 19, targetTime: 11 },
+            { qName: '第5問', topic: '日本の思想', max: 18, targetTime: 11 },
+            { qName: '第6問', topic: '現代の倫理的課題', max: 19, targetTime: 11 }
+          ]
+        },
+        geo: {
+          name: '地理総合・探究',
+          timeLimit: 60,
+          topics: ['自然環境・防災', '資源・産業・貿易', '都市・村落・人口', '生活文化・民族', '現代世界の地誌', '地域調査・GIS'],
+          questions: [
+            { qName: '第1問', topic: '自然環境・防災', max: 18, targetTime: 11 },
+            { qName: '第2問', topic: '資源・産業・貿易', max: 18, targetTime: 11 },
+            { qName: '第3問', topic: '都市・村落・人口', max: 18, targetTime: 11 },
+            { qName: '第4問', topic: '現代世界の地誌', max: 23, targetTime: 14 },
+            { qName: '第5問', topic: '地域調査・GIS', max: 23, targetTime: 13 }
+          ]
+        },
+        jp_hist: {
+          name: '歴史総合・日本史',
+          timeLimit: 60,
+          topics: ['歴史総合（近代化・国際秩序）', '原始・古代', '中世', '近世', '近代', '現代'],
+          questions: [
+            { qName: '第1問', topic: '歴史総合（近代化・国際秩序）', max: 25, targetTime: 15 },
+            { qName: '第2問', topic: '原始・古代', max: 15, targetTime: 9 },
+            { qName: '第3問', topic: '中世', max: 15, targetTime: 9 },
+            { qName: '第4問', topic: '近世', max: 15, targetTime: 9 },
+            { qName: '第5問', topic: '近代', max: 15, targetTime: 9 },
+            { qName: '第6問', topic: '現代', max: 15, targetTime: 9 }
+          ]
+        },
+        w_hist: {
+          name: '歴史総合・世界史',
+          timeLimit: 60,
+          topics: ['歴史総合（近代化・国際秩序）', '古代・中世ユーラシア', '近世・大航海時代', '欧米の近代化', 'アジア・アフリカの変容', '現代世界'],
+          questions: [
+            { qName: '第1問', topic: '歴史総合（近代化・国際秩序）', max: 25, targetTime: 15 },
+            { qName: '第2問', topic: '古代・中世ユーラシア', max: 19, targetTime: 11 },
+            { qName: '第3問', topic: '近世・大航海時代', max: 18, targetTime: 11 },
+            { qName: '第4問', topic: '欧米の近代化', max: 19, targetTime: 11 },
+            { qName: '第5問', topic: '現代世界', max: 19, targetTime: 12 }
+          ]
+        }
+      };
+
+      const SUBJECT_PRESETS = {
+        jpn: {
+          timeLimit: 90,
+          topics: ['論理的な文章', '文学的な文章', '実用的な文章', '古文', '漢文'],
+          questions: [
+            { qName: '第1問', topic: '論理的な文章', max: 45, targetTime: 20 },
+            { qName: '第2問', topic: '文学的な文章', max: 45, targetTime: 18 },
+            { qName: '第3問', topic: '実用的な文章', max: 20, targetTime: 10 },
+            { qName: '第4問', topic: '古文', max: 45, targetTime: 20 },
+            { qName: '第5問', topic: '漢文', max: 45, targetTime: 17 }
+          ]
+        },
+        eng_r: {
+          timeLimit: 80,
+          topics: ['短文・お知らせ情報検索', '日常文書・メール・比較', '物語・ブログ・時系列', 'エッセイ・推敲・意見整理', '実務・複数資料の読み取り', '物語文・長文読解', '説明文・論説文の読解', '複数意見・総合読解'],
+          questions: [
+            { qName: '第1問', topic: '短文・お知らせ情報検索', max: 6, targetTime: 4 },
+            { qName: '第2問', topic: '日常文書・メール・比較', max: 12, targetTime: 8 },
+            { qName: '第3問', topic: '物語・ブログ・時系列', max: 9, targetTime: 7 },
+            { qName: '第4問', topic: 'エッセイ・推敲・意見整理', max: 12, targetTime: 9 },
+            { qName: '第5問', topic: '実務・複数資料の読み取り', max: 16, targetTime: 12 },
+            { qName: '第6問', topic: '物語文・長文読解', max: 12, targetTime: 10 },
+            { qName: '第7問', topic: '説明文・論説文の読解', max: 16, targetTime: 14 },
+            { qName: '第8問', topic: '複数意見・総合読解', max: 17, targetTime: 16 }
+          ]
+        },
+        eng_l: {
+          timeLimit: 30,
+          topics: ['発話・イラスト選択[2回]', 'イラスト選択[2回]', '短い対話[1回]', '図表・条件整理[1回]', '講義・ワークシート[1回]', '対話・複数人の議論[1回]'],
+          questions: [
+            { qName: '第1問', topic: '発話・イラスト選択[2回]', max: 28, targetTime: 6 },
+            { qName: '第2問', topic: 'イラスト選択[2回]', max: 12, targetTime: 3 },
+            { qName: '第3問', topic: '短い対話[1回]', max: 18, targetTime: 5 },
+            { qName: '第4問', topic: '図表・条件整理[1回]', max: 12, targetTime: 4 },
+            { qName: '第5問', topic: '講義・ワークシート[1回]', max: 16, targetTime: 6 },
+            { qName: '第6問', topic: '対話・複数人の議論[1回]', max: 14, targetTime: 6 }
+          ]
+        },
+        math_1a: {
+          timeLimit: 70,
+          topics: ['数と式・集合と命題', '図形と計量（三角比）', '2次関数', 'データの分析（仮説検定含む）', '図形の性質', '場合の数と確率（期待値含む）', '数と式・図形と計量', '2次関数・データの分析'],
+          questions: [
+            { qName: '第1問[1]', topic: '数と式・集合と命題', max: 15, targetTime: 10 },
+            { qName: '第1問[2]', topic: '図形と計量（三角比）', max: 15, targetTime: 12 },
+            { qName: '第2問[1]', topic: '2次関数', max: 15, targetTime: 11 },
+            { qName: '第2問[2]', topic: 'データの分析（仮説検定含む）', max: 15, targetTime: 11 },
+            { qName: '第3問', topic: '図形の性質', max: 20, targetTime: 13 },
+            { qName: '第4問', topic: '場合の数と確率（期待値含む）', max: 20, targetTime: 13 }
+          ]
+        },
+        math_2bc: {
+          timeLimit: 70,
+          topics: ['三角関数', '指数・対数関数', '図形と方程式', '式と証明・高次方程式', '微分・積分', '数列', '統計的な推測', 'ベクトル', '複素数平面・平面上の曲線'],
+          questions: [
+            { qName: '第1問(必答)', topic: '三角関数', max: 15, targetTime: 10 },
+            { qName: '第2問(必答)', topic: '指数・対数関数', max: 15, targetTime: 10 },
+            { qName: '第3問(必答)', topic: '微分・積分', max: 22, targetTime: 14 },
+            { qName: '第4問(選択)', topic: '数列', max: 16, targetTime: 12, selectable: true },
+            { qName: '第5問(選択)', topic: '統計的な推測', max: 16, targetTime: 12, selectable: true, defaultExcluded: true },
+            { qName: '第6問(選択)', topic: 'ベクトル', max: 16, targetTime: 12, selectable: true },
+            { qName: '第7問(選択)', topic: '複素数平面・平面上の曲線', max: 16, targetTime: 12, selectable: true }
+          ]
+        },
+        phy: {
+          timeLimit: 60,
+          topics: ['小問集合', '力学', '熱力学', '波動', '電磁気', '原子'],
+          questions: [
+            { qName: '第1問', topic: '小問集合', max: 25, targetTime: 15 },
+            { qName: '第2問', topic: '力学', max: 25, targetTime: 15 },
+            { qName: '第3問A', topic: '熱力学', max: 13, targetTime: 8 },
+            { qName: '第3問B', topic: '波動', max: 12, targetTime: 7 },
+            { qName: '第4問', topic: '電磁気', max: 25, targetTime: 15 }
+          ]
+        },
+        chem: {
+          timeLimit: 60,
+          topics: ['理論化学（物質の構成・状態）', '理論化学（反応・電池・平衡）', '無機化学', '有機化学', '高分子化合物・総合', '理論・無機融合'],
+          questions: [
+            { qName: '第1問', topic: '理論化学（物質の構成・状態）', max: 20, targetTime: 12 },
+            { qName: '第2問', topic: '理論化学（反応・電池・平衡）', max: 20, targetTime: 12 },
+            { qName: '第3問', topic: '無機化学', max: 20, targetTime: 12 },
+            { qName: '第4問', topic: '有機化学', max: 20, targetTime: 12 },
+            { qName: '第5問', topic: '高分子化合物・総合', max: 20, targetTime: 12 }
+          ]
+        },
+        info: {
+          timeLimit: 60,
+          topics: ['小問集合（情報社会・デザイン・セキュリティ）', '小問集合（4領域）', '情報社会・法規・セキュリティ', 'デジタル化・論理回路・デザイン', '情報システム・モデル化・ネットワーク', 'アルゴリズム・プログラミング', 'データの活用・統計分析'],
+          questions: [
+            { qName: '第1問', topic: '小問集合（情報社会・デザイン・セキュリティ）', max: 20, targetTime: 10 },
+            { qName: '第2問', topic: '情報システム・モデル化・ネットワーク', max: 30, targetTime: 18 },
+            { qName: '第3問', topic: 'アルゴリズム・プログラミング', max: 25, targetTime: 17 },
+            { qName: '第4問', topic: 'データの活用・統計分析', max: 25, targetTime: 15 }
+          ]
+        }
+      };
+
+      const MATERIAL_CHIPS = ['2026本試', '2025本試', 'Z会実践模試', 'パワーマックス', '駿台実践', '駿台パック', '河合パック', '代ゼミ白パック'];
+      const AI_DIFFICULTY_OPTIONS = ['指定なし', 'かなりの易化', 'やや易化', '標準', 'やや難化', '難化'];
+
+      // ==================== 初期データ（ユーザー実データJSON完全収録） ====================
+      function getDefaultState() {
+        return {
+          settings: {
+            schoolName: '東京科学大（情報理工）志望・新課程理系',
+            targetDate: '2027-01-16',
+            targetCount: 10,
+            cutoffScore: 780,
+            socialType: 'pub_eth',
+            determination: '東京科学大学 情報理工学院 合格。足切り780点を確実に突破し、二次につながる圧倒的基礎力を完成させる（確乎不抜）',
+            showDeterminationBanner: true,
+            subjects: [
+              { id: 'jpn', name: '国語', max: 200, target: 160 },
+              { id: 'eng_r', name: '英語R', max: 100, target: 95 },
+              { id: 'eng_l', name: '英語L', max: 100, target: 95 },
+              { id: 'math_1a', name: '数学ⅠA', max: 100, target: 90 },
+              { id: 'math_2bc', name: '数学ⅡBC', max: 100, target: 85 },
+              { id: 'phy', name: '物理', max: 100, target: 80 },
+              { id: 'chem', name: '化学', max: 100, target: 80 },
+              { id: 'soc', name: '公共・倫理', max: 100, target: 80 },
+              { id: 'info', name: '情報Ⅰ', max: 100, target: 90 }
+            ]
+          },
+          records: [
+            {
+              id: 'rec_1797133995410',
+              date: '2026-12-13',
+              material: 'パワーマックス第1回',
+              tag: 'パワーマックス',
+              scores: { jpn: null, eng_r: null, eng_l: null, math_1a: 76, math_2bc: 60, phy: 32, chem: 75, soc: null, info: null },
+              memos: {
+                jpn: '', eng_r: '', eng_l: '', soc: '', info: '',
+                math_1a: '・分散は(平均との差の二乗)の平均。・辺の比を求める問題では、相似な三角形を見つけて対応する辺同士で比をとるのと、面積一致から式を立てて連立・図形の発想で時間を食う場合があるが、確率で巻けるので大丈夫',
+                math_2bc: '解答欄を間違えるマークミス、マーク忘れで5点失点。次の大問に進む前、マークチェックをする癖つける。　飛ばした問題の次の問題が一瞬で取れる問題だった。切り上げor捨てる前に、残りで取れそうな問題がないかチェックする。　詰まったらその問題を飛ばして、他の問題で取れそうなの探す。　描いた図では原点を通っている直線の式に定数項をつけてしまったのに違和感に気づけなかった。答えを予想しながら解く！　数列: Rn＝Bn +xn +yとおいて無理やり等差数列にするという解法を習得していなかった。　初めの問題に手こずって数分なくす失態。ちょっと考えて、以後の問題に影響なければ飛ばす！(特に、発想ゲーの図形、ベクトル) 外角の二等分線とは180-その角の二等分。　二等分線のベクトルは、(二等分しているその2辺の単位ベクトルの和)の実数倍で表せる。　ベクトルが明らかに苦手なのでスタンダードやる。　点Rが直線OA上にある＝OAベクトルのみで表せるので、他のベクトルの係数0',
+                phy: '問題を読んで方針を立てるのに時間がかかりすぎるのと、真面目に第一問から解いてしまっている。まずは13分ごとに大問を区切って解くようにする。物理はありえないぐらい解くのが遅いので、日頃から単ジャンの制限時間を意識して解く。どこの文言から方針を見抜くべきかGeminiに聞き、それらを周回してフラッシュカード方式で復習できるアプリを作る。　解きながらぼーっとしてしまう時間があってありえない。今後も朝イチ物化2連続という演習方式を崩さず、頭が働くようにする。　接触している物体同士は1つの導体としてみなすことができる。　グラフが次のページにあったのに自分で速度の式を立てて時間を無駄にした。視野が狭窄していないか意識しながら解く。　原子が出たら当たりなので初めに解く。そのために、まず問題を全て確認する。　凹レンズは焦点距離が負。磁力の問題の演習が足りてない。',
+                chem: '水蒸気の圧力が登場したら、それが飽和蒸気圧を超えていないかを絶対にチェックする。(大体上回っていて一部が水になっている) 一気圧、100℃の飽和蒸気圧は一気圧、というのにも注意。　水の凝固熱は発熱。　ふたまた試験管の利用が適するのは、ある程度大きさのある固体(突起によってせき止められるサイズ)と液体の反応。2で割る計算を間違え失点。「溶けなかった」を「溶けた」と読み間違えて失点。　吸蔵イオンの吸蔵できる個数は、「単位格子の中に収まっているのが合計で何個分か」により数える。　時間配分は割と問題ない感じだが、さして急いで解いたわけでもないのに2ミスなので、もうちょっと焦った上で精度を高く保つよう意識して演習する。'
+              },
+              details: {
+                math_1a: [
+                  { qName: '第1問', topic: '数と式・図形と計量', score: 30, max: 30, time: 19, targetTime: 10, excluded: false },
+                  { qName: '第1問', topic: '2次関数・データの分析', score: 15, max: 30, time: 22, targetTime: 12, excluded: true },
+                  { qName: '第2問', topic: '2次関数・データの分析', score: 15, max: 30, time: 22, targetTime: 11, excluded: false },
+                  { qName: '第2問', topic: 'データの分析（仮説検定含む）', score: null, max: 15, time: null, targetTime: 11, excluded: true },
+                  { qName: '第3問', topic: '図形の性質', score: 11, max: 20, time: 17, targetTime: 13, excluded: false },
+                  { qName: '第4問', topic: '場合の数と確率（期待値含む）', score: 20, max: 20, time: 12, targetTime: 13, excluded: false }
+                ],
+                math_2bc: [
+                  { qName: '第1問(必答)', topic: '三角関数', score: 15, max: 15, time: 14, targetTime: 10, excluded: false },
+                  { qName: '第2問(必答)', topic: '式と証明・高次方程式', score: 12, max: 15, time: 7, targetTime: 10, excluded: false },
+                  { qName: '第3問(必答)', topic: '微分・積分', score: 8, max: 22, time: 15, targetTime: 14, excluded: false },
+                  { qName: '第4問(選択)', topic: '数列', score: 12, max: 16, time: 17, targetTime: 12, excluded: false },
+                  { qName: '第5問(選択)', topic: '統計的な推測', score: null, max: 16, time: null, targetTime: 12, excluded: true },
+                  { qName: '第6問(選択)', topic: 'ベクトル', score: 3, max: 16, time: 15, targetTime: 12, excluded: false },
+                  { qName: '第7問(選択)', topic: '複素数平面・平面上の曲線', score: 10, max: 16, time: 11, targetTime: 12, excluded: false }
+                ],
+                phy: [
+                  { qName: '第1問', topic: '小問集合', score: 7, max: 25, time: 19, targetTime: 15, excluded: false },
+                  { qName: '第2問', topic: '力学', score: 10, max: 25, time: 19, targetTime: 15, excluded: false },
+                  { qName: '第3問', topic: '電磁気', score: 15, max: 25, time: 22, targetTime: 8, excluded: false },
+                  { qName: '第3問B', topic: '波動', score: null, max: 12, time: null, targetTime: 7, excluded: true },
+                  { qName: '第4問', topic: '原子', score: 0, max: 25, time: 0, targetTime: 15, excluded: false },
+                  { qName: '第6問', topic: '小問集合', score: null, max: 15, time: null, targetTime: 10, excluded: true }
+                ],
+                chem: [
+                  { qName: '第1問', topic: '理論化学（物質の構成・状態）', score: 13, max: 20, time: 10, targetTime: 12, excluded: false },
+                  { qName: '第2問', topic: '理論化学（反応・電池・平衡）', score: 20, max: 20, time: 17, targetTime: 12, excluded: false },
+                  { qName: '第3問', topic: '理論・無機融合', score: 10, max: 20, time: 14, targetTime: 12, excluded: false },
+                  { qName: '第4問', topic: '有機化学', score: 16, max: 20, time: 11, targetTime: 12, excluded: false },
+                  { qName: '第5問', topic: '高分子化合物・総合', score: 16, max: 20, time: 12, targetTime: 12, excluded: false }
+                ]
+              },
+              overallMemo: ''
+            },
+            {
+              id: 'rec_1797328661552',
+              date: '2026-12-15',
+              material: 'パワーマックス第2回',
+              tag: 'パワーマックス',
+              scores: { jpn: null, eng_r: null, eng_l: null, math_1a: null, math_2bc: 52, phy: null, chem: null, soc: null, info: null },
+              memos: {
+                jpn: '', eng_r: '', eng_l: '', math_1a: '', phy: '', chem: '', soc: '', info: '',
+                math_2bc: '誘導で与えられた式についてなぜそれが導かれるのかを理解していなかった。　共テでは①式を与える②自分でその手法を適用させるなので、①を解く時に単なる代入ではなくその式の仕組みを考えて解く。　誘導の式と各項を対応させながら考える。　nの値が決まっているときは、代入して式を書くほうが未知数感が消えて解きやすい。　2つの変数が出てきたなら2本式を建てるのが鉄則　角を二分のπずらすなら、cosがsin'
+              },
+              details: {
+                math_2bc: [
+                  { qName: '第1問(必答)', topic: '指数・対数関数', score: 7, max: 15, time: 12, targetTime: 10, excluded: false },
+                  { qName: '第2問(必答)', topic: '三角関数', score: 3, max: 15, time: 16, targetTime: 10, excluded: false },
+                  { qName: '第3問(必答)', topic: '微分・積分', score: 17, max: 22, time: 15, targetTime: 14, excluded: false },
+                  { qName: '第4問(選択)', topic: '数列', score: 10, max: 16, time: 11, targetTime: 12, excluded: false },
+                  { qName: '第5問(選択)', topic: '統計的な推測', score: null, max: 16, time: null, targetTime: 12, excluded: true },
+                  { qName: '第6問(選択)', topic: 'ベクトル', score: 5, max: 16, time: 11, targetTime: 12, excluded: false },
+                  { qName: '第7問(選択)', topic: '複素数平面・平面上の曲線', score: 10, max: 16, time: 10, targetTime: 12, excluded: false }
+                ]
+              },
+              overallMemo: ''
+            },
+            {
+              id: 'rec_1797408407284',
+              date: '2026-12-16',
+              material: '代ゼミ白パック',
+              tag: '模試',
+              scores: { jpn: 171, eng_r: 94, eng_l: 99, math_1a: 85, math_2bc: 82, phy: 73, chem: 71, soc: 59, info: 73 },
+              memos: {
+                jpn: '', eng_l: '', phy: '', chem: '', soc: '', info: '',
+                eng_r: '物語で、「姉が1年くらい前にそのことについて話していたのを思い出した」という文があり、その文の入っているところを起きた順番としてしまった。　no returnを「後戻りできない」と訳すべきだったが利益がないのか？と思ってしまった',
+                math_1a: '集合の記号を忘れてた。∈は「要素」が属すること、⊂は「集合」が属することを示す記号。　部分集合を求めるときは、空集合φも1個として数える。空集合の個数は「2の要素数乗」で求められる(選ぶ、選ばないの2択を全ての要素で選択するため)  選択肢の式と自分の答えとで符号が異なっていたのに気づかず選んでしまった。「項の符号」までチェックして選ぶようにする。　与えられた条件を使わず解いていると気づいたのにまあいっかとそのまま進んでしまった。わざわざ与えられてる条件は使わないわけないので解法が間違ってるんだという指標だと思う。未使用条件がないかをチェックする癖つける。　4桁割る3桁の割り算を変に概算しようとしてミスってる。筆算は意外と速いので積極的に選択してよい。',
+                math_2bc: '三角関数で、不等式の右辺を変形した後全体の式を書き直すのを端折ったら普通に間違えた。係数かけるの忘れてた。最終的な式だけで良いからちゃんと見やすいところに(回答欄の真下とか)書き直す。　log3.2を用いてという指示なのに手癖でlog2を使って解いてた。実は常用対数表の値はプラマイ0.00005の誤差を含んでおり、今回のように25倍などすると誤差が広がってしまう。そのため、与えられた対数を用いて係数を小さくするよう誘導するという意図がある。　2の25乗が2の5乗の5乗と気づけなかったのが敗因。　多項式の曲線と直線で囲まれる面積は、①共有点のx座標および最高次の係数から「差の関数」を因数定理で導く。②差の関数が3次なら変曲点を、そうでないなら積分区間が0になるよう差の関数を平行移動させ、積分する。　比の順番を与えられたのと別にして答えるミス。解答欄よく見て絶対そんなヘマしない。比の式の直後に値を書くようにする。自分で写し直すから間違える。'
+              },
+              details: {
+                jpn: [
+                  { qName: '第1問', topic: '論理的な文章', score: 45, max: 45, time: null, targetTime: 20, excluded: false },
+                  { qName: '第2問', topic: '文学的な文章', score: 45, max: 45, time: null, targetTime: 18, excluded: false },
+                  { qName: '第3問', topic: '実用的な文章', score: 8, max: 20, time: null, targetTime: 10, excluded: false },
+                  { qName: '第4問', topic: '古文', score: 32, max: 45, time: null, targetTime: 20, excluded: false },
+                  { qName: '第5問', topic: '漢文', score: 41, max: 45, time: null, targetTime: 17, excluded: false }
+                ],
+                eng_r: [
+                  { qName: '第1問', topic: '短文・お知らせ情報検索', score: 6, max: 6, time: null, targetTime: 4, excluded: false },
+                  { qName: '第2問', topic: '日常文書・メール・比較', score: 12, max: 12, time: null, targetTime: 8, excluded: false },
+                  { qName: '第3問', topic: '物語・ブログ・時系列', score: 9, max: 9, time: null, targetTime: 7, excluded: false },
+                  { qName: '第4問', topic: 'エッセイ・推敲・意見整理', score: 12, max: 12, time: null, targetTime: 9, excluded: false },
+                  { qName: '第5問', topic: '実務・複数資料の読み取り', score: 16, max: 16, time: null, targetTime: 12, excluded: false },
+                  { qName: '第6問', topic: '物語文・長文読解', score: 6, max: 12, time: null, targetTime: 10, excluded: false },
+                  { qName: '第7問', topic: '説明文・論説文の読解', score: 16, max: 16, time: null, targetTime: 14, excluded: false },
+                  { qName: '第8問', topic: '複数意見・総合読解', score: 17, max: 17, time: null, targetTime: 16, excluded: false }
+                ],
+                eng_l: [
+                  { qName: '第1問', topic: '発話・イラスト選択[2回]', score: 28, max: 28, time: null, targetTime: 6, excluded: false },
+                  { qName: '第2問', topic: 'イラスト選択[2回]', score: 12, max: 12, time: null, targetTime: 3, excluded: false },
+                  { qName: '第3問', topic: '短い対話[1回]', score: 18, max: 18, time: null, targetTime: 5, excluded: false },
+                  { qName: '第4問', topic: '図表・条件整理[1回]', score: 11, max: 12, time: null, targetTime: 4, excluded: false },
+                  { qName: '第5問', topic: '講義・ワークシート[1回]', score: 16, max: 16, time: null, targetTime: 6, excluded: false },
+                  { qName: '第6問', topic: '対話・複数人の議論[1回]', score: 14, max: 14, time: null, targetTime: 6, excluded: false }
+                ],
+                math_1a: [
+                  { qName: '第1問[1]', topic: '数と式・集合と命題', score: 6, max: 15, time: 8, targetTime: 10, excluded: false },
+                  { qName: '第1問[2]', topic: '図形と計量（三角比）', score: 15, max: 15, time: 8, targetTime: 12, excluded: false },
+                  { qName: '第2問[1]', topic: '2次関数', score: 15, max: 18, time: 11, targetTime: 11, excluded: false },
+                  { qName: '第2問[2]', topic: 'データの分析（仮説検定含む）', score: 10, max: 12, time: 5, targetTime: 11, excluded: false },
+                  { qName: '第3問', topic: '図形の性質', score: 20, max: 20, time: 19, targetTime: 13, excluded: false },
+                  { qName: '第4問', topic: '場合の数と確率（期待値含む）', score: 19, max: 20, time: 17, targetTime: 13, excluded: false }
+                ],
+                math_2bc: [
+                  { qName: '第1問(必答)', topic: '三角関数', score: 12, max: 15, time: 13, targetTime: 10, excluded: false },
+                  { qName: '第2問(必答)', topic: '指数・対数関数', score: 12, max: 15, time: 10, targetTime: 10, excluded: false },
+                  { qName: '第3問(必答)', topic: '微分・積分', score: 19, max: 22, time: 17, targetTime: 14, excluded: false },
+                  { qName: '第4問(選択)', topic: '数列', score: 14, max: 16, time: 13, targetTime: 12, excluded: false },
+                  { qName: '第5問(選択)', topic: '統計的な推測', score: null, max: 16, time: null, targetTime: 12, excluded: true },
+                  { qName: '第6問(選択)', topic: 'ベクトル', score: 13, max: 16, time: 6, targetTime: 12, excluded: false },
+                  { qName: '第7問(選択)', topic: '複素数平面・平面上の曲線', score: 12, max: 16, time: 11, targetTime: 12, excluded: false }
+                ],
+                phy: [
+                  { qName: '第1問', topic: '小問集合', score: 13, max: 25, time: null, targetTime: 15, excluded: false },
+                  { qName: '第2問', topic: '力学', score: 25, max: 25, time: null, targetTime: 15, excluded: false },
+                  { qName: '第3問A', topic: '熱力学', score: 4, max: 12, time: null, targetTime: 8, excluded: false },
+                  { qName: '第3問B', topic: '波動', score: 9, max: 13, time: null, targetTime: 7, excluded: false },
+                  { qName: '第4問', topic: '電磁気', score: 22, max: 25, time: null, targetTime: 15, excluded: false }
+                ],
+                chem: [
+                  { qName: '第1問', topic: '理論化学（物質の構成・状態）', score: 13, max: 20, time: null, targetTime: 12, excluded: false },
+                  { qName: '第2問', topic: '理論化学（反応・電池・平衡）', score: 9, max: 20, time: null, targetTime: 12, excluded: false },
+                  { qName: '第3問', topic: '無機化学', score: 16, max: 20, time: null, targetTime: 12, excluded: false },
+                  { qName: '第4問', topic: '有機化学', score: 13, max: 20, time: null, targetTime: 12, excluded: false },
+                  { qName: '第5問', topic: '高分子化合物・総合', score: 20, max: 20, time: null, targetTime: 12, excluded: false }
+                ],
+                soc: [
+                  { qName: '第1問', topic: '公共・倫理参画', score: 6, max: 12, time: null, targetTime: 8, excluded: false },
+                  { qName: '第2問', topic: '公共・現代社会の課題', score: 13, max: 13, time: null, targetTime: 8, excluded: false },
+                  { qName: '第3問', topic: '源流思想（ギリシャ・宗教）', score: 13, max: 28, time: null, targetTime: 11, excluded: false },
+                  { qName: '第4問', topic: '日本の思想', score: 15, max: 15, time: null, targetTime: 11, excluded: false },
+                  { qName: '第5問', topic: '現代の倫理的課題', score: 6, max: 16, time: null, targetTime: 11, excluded: false },
+                  { qName: '第6問', topic: '現代の倫理的課題', score: 6, max: 16, time: null, targetTime: 11, excluded: false }
+                ],
+                info: [
+                  { qName: '第1問', topic: '小問集合（情報社会・デザイン・セキュリティ）', score: 12, max: 20, time: null, targetTime: 10, excluded: false },
+                  { qName: '第2問', topic: '情報システム・モデル化・ネットワーク', score: 26, max: 30, time: null, targetTime: 18, excluded: false },
+                  { qName: '第3問', topic: 'アルゴリズム・プログラミング', score: 15, max: 25, time: null, targetTime: 17, excluded: false },
+                  { qName: '第4問', topic: 'データの活用・統計分析', score: 20, max: 25, time: null, targetTime: 15, excluded: false }
+                ]
+              },
+              overallMemo: ''
+            }
+          ],
+          weaknesses: [
+            { id: 'w_init_vec', subjectId: 'math_2bc', topic: 'ベクトル', step1: false, step2: false, step3: false },
+            { id: 'w_init_lens', subjectId: 'phy', topic: '凹レンズの公式は焦点距離が負の符号', step1: false, step2: false, step3: false },
+            { id: 'w_init_1', subjectId: 'math_2bc', topic: '数列・時間配分（大問ごとに区切る訓練）', step1: true, step2: false, step3: false }
+          ],
+          checklists: [
+            { id: 'c_1', text: '物理の単ジャン（毎日1単元習得を目指す）', checked: false },
+            { id: 'c_2', text: '演習順序：Z会 → パワーマックス → 駿台 → パック（年内6回分目安）', checked: false },
+            { id: 'c_3', text: '2025・2026新課程本試の過去問を時間を計って演習', checked: false },
+            { id: 'c_4', text: '数学ⅡBC：制限時間を大問数で割り、超過したら必ず次へ進む', checked: false },
+            { id: 'c_5', text: '直前4〜5日は新規問題禁止・解けなかった問題の解き直し特化', checked: false }
+          ],
+          memoReviewMeta: {
+            overrides: {},
+            pinned: {},
+            checked: {},
+            hidden: {}
+          }
+        };
+      }
+
+      // ==================== アプリ状態 ====================
+      let state = loadState();
+      let currentTab = 'sheet';
+      let currentSheetView = 'table';
+      let currentAnalysisSubTab = 'trend';
+      let currentMemoSubjectFilter = 'all';
+      let memoFilterPinnedOnly = false;
+      let memoFilterUncheckedOnly = false;
+      let scoreChartInstance = null;
+      let topicChartInstance = null;
+      let formDetailsDraft = {};
+      let selectedAiDifficulty = '指定なし';
+      let pendingConfirmCallback = null;
+      let toastTimer = null;
+
+      // ==================== 永続化・後方互換性 ====================
+      function normalizeMemoMeta(parsed) {
+        const src = parsed.memoReviewMeta || parsed.memoPrefs || {};
+        return {
+          overrides: { ...(src.overrides || {}) },
+          pinned: { ...(src.pinned || {}) },
+          checked: { ...(src.checked || {}) },
+          hidden: { ...(src.hidden || {}) }
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return getDefaultState();
+          const parsed = JSON.parse(raw);
+          const def = getDefaultState();
+          const merged = {
+            settings: { ...def.settings, ...(parsed.settings || {}) },
+            records: Array.isArray(parsed.records) ? parsed.records : [],
+            weaknesses: Array.isArray(parsed.weaknesses) ? parsed.weaknesses : [],
+            checklists: Array.isArray(parsed.checklists) ? parsed.checklists : def.checklists,
+            memoReviewMeta: normalizeMemoMeta(parsed)
+          };
+          if (!merged.settings.socialType) merged.settings.socialType = 'pub_eth';
+          if (!merged.settings.schoolName) merged.settings.schoolName = def.settings.schoolName;
+          return merged;
+        } catch (e) {
+          return getDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          showToast('保存に失敗しました');
+        }
+      }
+
+      // ==================== 外部CDN安全ラッパー ====================
+      function safeCreateIcons() {
+        try {
+          if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            window.lucide.createIcons();
+          }
+        } catch (e) {
+          // CDN未ロード時もアプリ動作を止めない
+        }
+      }
+
+      function safeRenderChart(canvasId, config, prevInstance) {
+        try {
+          if (prevInstance && typeof prevInstance.destroy === 'function') {
+            prevInstance.destroy();
+          }
+          if (typeof window.Chart !== 'function') return null;
+          const canvas = document.getElementById(canvasId);
+          if (!canvas) return null;
+          const ctx = canvas.getContext('2d');
+          return new window.Chart(ctx, config);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      // ==================== 共通ユーティリティ ====================
+      function getPresetForSubject(subId) {
+        if (subId === 'soc') {
+          const type = state.settings.socialType || 'pub_eth';
+          return SOCIAL_PRESETS[type] || SOCIAL_PRESETS.pub_eth;
+        }
+        return SUBJECT_PRESETS[subId] || { timeLimit: 60, topics: ['全般'], questions: [{ qName: '第1問', topic: '全般', max: 100, targetTime: 60 }] };
+      }
+      function getTotalTarget() { return state.settings.subjects.reduce((s, x) => s + (Number(x.target) || 0), 0); }
+      function getTotalMax() { return state.settings.subjects.reduce((s, x) => s + (Number(x.max) || 0), 0); }
+      function getDaysRemaining() {
+        const targetDate = new Date((state.settings.targetDate || '2027-01-16') + 'T09:00:00+09:00');
+        const diffDays = Math.ceil((targetDate - new Date()) / 86400000);
+        return diffDays > 0 ? diffDays : 0;
+      }
+      function calcRecordTotal(rec) {
+        return state.settings.subjects.reduce((sum, s) => {
+          const v = rec.scores ? rec.scores[s.id] : null;
+          return sum + (v !== null && v !== undefined && v !== '' ? Number(v) : 0);
+        }, 0);
+      }
+      function getEnteredSubjectCount(rec) {
+        return state.settings.subjects.filter(s => {
+          const v = rec.scores ? rec.scores[s.id] : null;
+          return v !== null && v !== undefined && v !== '';
+        }).length;
+      }
+      function isRecordComplete(rec) {
+        return state.settings.subjects.length > 0 && getEnteredSubjectCount(rec) === state.settings.subjects.length;
+      }
+      function formatDiff(d) { return d > 0 ? `+${d}` : (d === 0 ? '±0' : `${d}`); }
+      function getDiffColor(d) { return d >= 0 ? 'text-emerald-600' : (d >= -10 ? 'text-amber-600' : 'text-rose-600'); }
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        const m = document.getElementById('toast-msg');
+        if (!t || !m) return;
+        m.textContent = msg;
+        t.classList.remove('opacity-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.add('opacity-0'), 2500);
+      }
+      function copyTextToClipboard(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        ta.style.top = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        if (ok) {
+          showToast(successMsg);
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast(successMsg))
+            .catch(() => showToast('コピーに失敗しました'));
+        } else {
+          showToast('コピーに失敗しました');
+        }
+      }
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+        safeCreateIcons();
+      }
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+      function showConfirm(title, message, onConfirm) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-message').textContent = message;
+        pendingConfirmCallback = onConfirm;
+        openModal('modal-confirm');
+      }
+
+      // ==================== ヘッダー描画 ====================
+      function renderHeader() {
+        document.getElementById('header-school-sub').textContent = state.settings.schoolName || '東京科学大（情報理工）志望';
+        document.getElementById('countdown-days').textContent = getDaysRemaining();
+
+        const banner = document.getElementById('determination-banner');
+        if (state.settings.showDeterminationBanner && (state.settings.determination || '').trim()) {
+          banner.classList.remove('hidden');
+          document.getElementById('determination-text').textContent = state.settings.determination;
+        } else {
+          banner.classList.add('hidden');
+        }
+
+        const count = state.records.length;
+        const targetCount = Number(state.settings.targetCount) || 10;
+        document.getElementById('kpi-count').textContent = count;
+        document.getElementById('kpi-target-count').textContent = targetCount;
+        document.getElementById('kpi-count-bar').style.width = `${Math.min(100, Math.round((count / targetCount) * 100))}%`;
+
+        const cutoff = Number(state.settings.cutoffScore) || 780;
+        const totalTarget = getTotalTarget();
+        document.getElementById('kpi-cutoff-label').textContent = cutoff;
+        document.getElementById('kpi-target-label').textContent = totalTarget;
+
+        const bestEl = document.getElementById('kpi-best-score');
+        const latestEl = document.getElementById('kpi-latest-score');
+        const cutoffBadge = document.getElementById('kpi-cutoff-badge');
+        const targetDiffEl = document.getElementById('kpi-target-diff');
+
+        if (count === 0) {
+          bestEl.innerHTML = `--<span class="text-[10px] font-normal text-slate-400">点</span>`;
+          latestEl.innerHTML = `--<span class="text-[10px] font-normal text-slate-400">点</span>`;
+          cutoffBadge.textContent = '未記録';
+          cutoffBadge.className = 'inline-block max-w-full truncate text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-700 text-slate-300 mt-0.5';
+          targetDiffEl.textContent = '--';
+        } else {
+          const sorted = [...state.records].sort((a, b) => a.date.localeCompare(b.date));
+          const totals = sorted.map(r => calcRecordTotal(r));
+          const best = Math.max(...totals);
+          const latestTotal = totals[totals.length - 1];
+          const diffCutoff = latestTotal - cutoff;
+          const diffTarget = latestTotal - totalTarget;
+
+          bestEl.innerHTML = `${best}<span class="text-[10px] font-normal text-slate-400">点</span>`;
+          latestEl.innerHTML = `${latestTotal}<span class="text-[10px] font-normal text-slate-400">点</span>`;
+          cutoffBadge.textContent = diffCutoff >= 0 ? `突破 ${formatDiff(diffCutoff)}` : `未達 ${formatDiff(diffCutoff)}`;
+          cutoffBadge.className = `inline-block max-w-full truncate text-[9px] font-bold px-1.5 py-0.5 rounded mt-0.5 ${diffCutoff >= 0 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}`;
+          targetDiffEl.textContent = `${formatDiff(diffTarget)}点`;
+          targetDiffEl.className = `text-xs sm:text-sm font-extrabold mt-0.5 truncate ${diffTarget >= 0 ? 'text-emerald-400' : 'text-amber-400'}`;
+        }
+      }
+
+      // ==================== タブ切替 ====================
+      function switchTab(tabName) {
+        currentTab = tabName;
+        document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+        const target = document.getElementById(`tab-${tabName}`);
+        if (target) target.classList.remove('hidden');
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.classList.remove('text-blue-600');
+          btn.classList.add('text-slate-400');
+        });
+        const active = document.getElementById(`nav-${tabName}`);
+        if (active) {
+          active.classList.remove('text-slate-400');
+          active.classList.add('text-blue-600');
+        }
+
+        if (tabName === 'sheet') renderSheetTab();
+        if (tabName === 'analysis') renderAnalysisTab();
+        if (tabName === 'plan') renderPlanTab();
+        if (tabName === 'settings') renderSettingsTab();
+        safeCreateIcons();
+      }
+
+      // ==================== タブ1：シート ====================
+      function setSheetView(view) {
+        currentSheetView = view;
+        const activeCls = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-navy-900 shadow-sm flex items-center gap-1.5';
+        const inactiveCls = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 flex items-center gap-1.5';
+        document.getElementById('btn-view-table').className = view === 'table' ? activeCls : inactiveCls;
+        document.getElementById('btn-view-card').className = view === 'card' ? activeCls : inactiveCls;
+        renderSheetTab();
+      }
+
+      function renderSheetTab() {
+        const emptyEl = document.getElementById('sheet-empty');
+        const tableWrap = document.getElementById('sheet-table-container');
+        const cardWrap = document.getElementById('sheet-card-container');
+        const aiBanner = document.getElementById('sheet-ai-banner');
+
+        if (state.records.length === 0) {
+          emptyEl.classList.remove('hidden');
+          tableWrap.classList.add('hidden');
+          cardWrap.classList.add('hidden');
+          aiBanner.classList.add('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
+        const sorted = [...state.records].sort((a, b) => a.date.localeCompare(b.date));
+
+        const completedRecords = sorted.filter(r => isRecordComplete(r));
+        if (completedRecords.length > 0) {
+          const latestComplete = completedRecords[completedRecords.length - 1];
+          const total = calcRecordTotal(latestComplete);
+          aiBanner.classList.remove('hidden');
+          document.getElementById('sheet-ai-banner-title').textContent = `${latestComplete.material}（${latestComplete.date.slice(5).replace('-', '/')}・${total}点）`;
+          document.getElementById('sheet-ai-banner-btn').dataset.id = latestComplete.id;
+        } else {
+          aiBanner.classList.add('hidden');
+        }
+
+        if (currentSheetView === 'table') {
+          tableWrap.classList.remove('hidden');
+          cardWrap.classList.add('hidden');
+          renderSheetTable(sorted);
+        } else {
+          tableWrap.classList.add('hidden');
+          cardWrap.classList.remove('hidden');
+          renderSheetCards([...sorted].reverse());
+        }
+        safeCreateIcons();
+      }
+
+      function renderSheetTable(records) {
+        const table = document.getElementById('sheet-table');
+        const cutoff = Number(state.settings.cutoffScore) || 780;
+        const totalTarget = getTotalTarget();
+
+        let thead = `<thead><tr class="bg-navy-900 text-white">
+          <th class="sticky left-0 z-20 bg-navy-900 text-left px-2.5 py-2.5 font-bold w-[88px] min-w-[88px] max-w-[88px] border-r border-slate-700">科目</th>
+          <th class="sticky left-[88px] z-20 bg-navy-800 text-center px-1.5 py-2.5 font-bold w-[48px] min-w-[48px] max-w-[48px] border-r border-slate-700 text-amber-400">目標</th>`;
+
+        records.forEach((rec, idx) => {
+          const shortDate = rec.date.slice(5).replace('-', '/');
+          const complete = isRecordComplete(rec);
+          thead += `<th data-action="open-detail" data-id="${escapeHtml(rec.id)}" class="cursor-pointer hover:bg-navy-700 transition px-2.5 py-2 text-center min-w-[92px] border-r border-slate-700/60">
+            <div class="text-[10px] text-blue-300 font-bold">#${idx + 1} (${shortDate})${complete ? ' <span class="text-emerald-300" title="全科目入力済">★</span>' : ''}</div>
+            <div class="text-[11px] font-bold truncate max-w-[84px] mx-auto">${escapeHtml(rec.material)}</div>
+          </th>`;
+        });
+        thead += `</tr></thead>`;
+
+        let tbody = `<tbody class="divide-y divide-slate-200">`;
+        state.settings.subjects.forEach(sub => {
+          tbody += `<tr class="hover:bg-slate-50">
+            <td class="sticky left-0 z-10 bg-white font-bold text-navy-900 px-2.5 py-2 w-[88px] min-w-[88px] max-w-[88px] border-r border-slate-200 truncate">${escapeHtml(sub.name)}</td>
+            <td class="sticky left-[88px] z-10 bg-amber-50/90 text-center font-bold text-amber-800 px-1.5 py-2 w-[48px] min-w-[48px] max-w-[48px] border-r border-slate-200">${sub.target}</td>`;
+
+          records.forEach(rec => {
+            const score = rec.scores ? rec.scores[sub.id] : null;
+            if (score === null || score === undefined || score === '') {
+              tbody += `<td data-action="open-detail" data-id="${escapeHtml(rec.id)}" class="cursor-pointer text-center text-slate-300 px-2 py-2 border-r border-slate-100">-</td>`;
+            } else {
+              const diff = Number(score) - Number(sub.target);
+              const hasDetail = rec.details && Array.isArray(rec.details[sub.id]) && rec.details[sub.id].some(q => !q.excluded && q.score !== null && q.score !== '');
+              tbody += `<td data-action="open-detail" data-id="${escapeHtml(rec.id)}" class="cursor-pointer text-center px-2 py-1.5 border-r border-slate-100">
+                <div class="font-extrabold text-navy-900 leading-tight">${score}${hasDetail ? '<span class="inline-block w-1.5 h-1.5 rounded-full bg-blue-500 ml-0.5 align-top" title="分野・時間記録あり"></span>' : ''}</div>
+                <div class="text-[10px] font-bold ${getDiffColor(diff)}">${formatDiff(diff)}</div>
+              </td>`;
+            }
+          });
+          tbody += `</tr>`;
+        });
+
+        tbody += `<tr class="bg-slate-100 font-extrabold border-t-2 border-navy-900">
+          <td class="sticky left-0 z-10 bg-slate-100 text-navy-900 px-2.5 py-2.5 w-[88px] min-w-[88px] max-w-[88px] border-r border-slate-300">合計点</td>
+          <td class="sticky left-[88px] z-10 bg-amber-100 text-center text-amber-900 px-1.5 py-2.5 w-[48px] min-w-[48px] max-w-[48px] border-r border-slate-300">${totalTarget}</td>`;
+
+        records.forEach(rec => {
+          const total = calcRecordTotal(rec);
+          const diffTarget = total - totalTarget;
+          const diffCutoff = total - cutoff;
+          const cClass = diffCutoff >= 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700';
+          const complete = isRecordComplete(rec);
+          tbody += `<td data-action="open-detail" data-id="${escapeHtml(rec.id)}" class="cursor-pointer text-center px-2 py-2 border-r border-slate-200">
+            <div class="text-sm font-extrabold text-navy-900">${total}</div>
+            <div class="text-[10px] font-bold ${getDiffColor(diffTarget)}">目標 ${formatDiff(diffTarget)}</div>
+            <div class="mt-0.5 inline-block text-[9px] font-bold px-1.5 py-0.5 rounded ${cClass}">足切 ${formatDiff(diffCutoff)}</div>
+            ${complete ? `<div class="mt-1"><button type="button" data-action="open-ai-prompt" data-id="${escapeHtml(rec.id)}" class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-indigo-600 text-white hover:bg-indigo-700">AI分析</button></div>` : ''}
+          </td>`;
+        });
+        tbody += `</tr></tbody>`;
+        table.innerHTML = thead + tbody;
+      }
+
+      function renderSheetCards(records) {
+        const container = document.getElementById('sheet-card-container');
+        const cutoff = Number(state.settings.cutoffScore) || 780;
+        const totalTarget = getTotalTarget();
+
+        container.innerHTML = records.map(rec => {
+          const total = calcRecordTotal(rec);
+          const diffCutoff = total - cutoff;
+          const diffTarget = total - totalTarget;
+          const tag = rec.tag || rec.roundMode || '演習';
+          const complete = isRecordComplete(rec);
+          const enteredCount = getEnteredSubjectCount(rec);
+          const badge = diffCutoff >= 0
+            ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">足切り突破 (${formatDiff(diffCutoff)})</span>`
+            : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">足切り未達 (${formatDiff(diffCutoff)})</span>`;
+
+          return `
+            <div data-action="open-detail" data-id="${escapeHtml(rec.id)}" class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm active:scale-[0.99] transition cursor-pointer">
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <div class="min-w-0">
+                  <div class="flex items-center flex-wrap gap-1.5 mb-0.5">
+                    <span class="text-[11px] font-bold text-slate-400">${escapeHtml(rec.date)}</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-50 text-blue-700">${escapeHtml(tag)}</span>
+                    ${complete
+                      ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700">全${state.settings.subjects.length}科目済</span>`
+                      : `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">${enteredCount}/${state.settings.subjects.length}科目</span>`
+                    }
+                  </div>
+                  <h3 class="text-sm font-extrabold text-navy-900 truncate">${escapeHtml(rec.material)}</h3>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-xl font-extrabold text-navy-900 leading-none">${total}<span class="text-xs font-normal text-slate-400">点</span></div>
+                  <div class="text-[11px] font-bold ${getDiffColor(diffTarget)} mt-0.5">目標 ${formatDiff(diffTarget)}</div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                ${badge}
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" data-action="open-ai-prompt" data-id="${escapeHtml(rec.id)}" class="text-[10px] font-extrabold px-2.5 py-1 rounded-lg flex items-center gap-1 ${complete ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'}">
+                    <i data-lucide="sparkles" class="w-3 h-3"></i> AI分析
+                  </button>
+                  <span class="text-[11px] font-bold text-blue-600 flex items-center gap-0.5">詳細 <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i></span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // ==================== 演習記録・編集モーダル ====================
+      function openRecordModal(editId = null) {
+        document.getElementById('record-form').reset();
+        document.getElementById('rec-id').value = editId || '';
+        formDetailsDraft = {};
+
+        document.getElementById('material-chips').innerHTML = MATERIAL_CHIPS.map(n =>
+          `<button type="button" data-action="pick-material" data-val="${escapeHtml(n)}" class="text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-1 rounded-lg">${escapeHtml(n)}</button>`
+        ).join('');
+
+        const existing = editId ? state.records.find(r => r.id === editId) : null;
+        document.getElementById('modal-record-title').textContent = existing ? '演習記録を編集' : '演習結果を記録';
+        document.getElementById('rec-date').value = existing ? existing.date : new Date().toISOString().split('T')[0];
+        document.getElementById('rec-material').value = existing ? existing.material : '';
+        document.getElementById('rec-tag').value = existing ? (existing.tag || existing.roundMode || '過去問') : '過去問';
+        document.getElementById('rec-overall-memo').value = existing ? (existing.overallMemo || '') : '';
+
+        state.settings.subjects.forEach(sub => {
+          if (existing && existing.details && Array.isArray(existing.details[sub.id]) && existing.details[sub.id].length > 0) {
+            formDetailsDraft[sub.id] = existing.details[sub.id].map(q => ({
+              ...q,
+              score: q.score === null || q.score === undefined ? '' : q.score,
+              time: q.time === null || q.time === undefined ? '' : q.time
+            }));
+          } else {
+            const preset = getPresetForSubject(sub.id);
+            formDetailsDraft[sub.id] = preset.questions.map(q => ({
+              qName: q.qName,
+              topic: q.topic,
+              score: '',
+              max: q.max,
+              time: '',
+              targetTime: q.targetTime,
+              excluded: !!q.defaultExcluded
+            }));
+          }
+        });
+
+        const container = document.getElementById('form-subjects-container');
+        container.innerHTML = state.settings.subjects.map(sub => {
+          const val = existing && existing.scores && existing.scores[sub.id] !== undefined && existing.scores[sub.id] !== null ? existing.scores[sub.id] : '';
+          const memo = existing && existing.memos && existing.memos[sub.id] ? existing.memos[sub.id] : '';
+          const preset = getPresetForSubject(sub.id);
+
+          return `
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2" id="sub-card-${escapeHtml(sub.id)}">
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-extrabold text-navy-900 truncate">${escapeHtml(sub.name)}</span>
+                    <span id="auto-badge-${escapeHtml(sub.id)}" class="hidden text-[9px] font-bold px-1.5 py-0.5 rounded bg-blue-100 text-blue-700 shrink-0">自動計算</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-[10px] text-slate-400 mt-0.5">
+                    <span>目標${sub.target} / 満点${sub.max}</span>
+                    <span id="time-summary-${escapeHtml(sub.id)}" class="font-bold text-slate-500">制限${preset.timeLimit}分</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <input type="number" min="0" max="${sub.max}" id="sub-score-${escapeHtml(sub.id)}" data-action="live-score-input" data-sub="${escapeHtml(sub.id)}" data-max="${sub.max}" value="${val}" placeholder="-" class="rec-score-input sm-compact w-16 text-right font-extrabold bg-white border border-slate-300 rounded-xl px-2 py-1.5">
+                  <span class="text-[11px] text-slate-400">点</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" data-action="toggle-sub-acc" data-sub="${escapeHtml(sub.id)}" class="text-[11px] font-bold text-blue-600 bg-blue-50 hover:bg-blue-100 px-2.5 py-1.5 rounded-lg flex items-center gap-1 transition shrink-0">
+                  <span>分野・時間</span>
+                  <span id="acc-arrow-${escapeHtml(sub.id)}">▾</span>
+                </button>
+                <input type="text" data-memo-id="${escapeHtml(sub.id)}" value="${escapeHtml(memo)}" placeholder="科目の反省メモ..." class="rec-memo-input sm-compact flex-1 min-w-0 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5">
+              </div>
+
+              <div id="acc-body-${escapeHtml(sub.id)}" class="hidden pt-2 border-t border-slate-200 space-y-2">
+                <div id="q-list-${escapeHtml(sub.id)}" class="space-y-2"></div>
+                <button type="button" data-action="add-q-row" data-sub="${escapeHtml(sub.id)}" class="w-full py-1.5 text-[11px] font-bold text-slate-600 bg-white border border-dashed border-slate-300 rounded-xl hover:bg-slate-100">
+                  ＋ 大問を追加
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        state.settings.subjects.forEach(sub => {
+          renderQuestionRows(sub.id);
+          syncSubjectFromDetails(sub.id, false);
+        });
+        updateLiveFormCalc();
+        openModal('modal-record');
+      }
+
+      function renderQuestionRows(subId) {
+        const listEl = document.getElementById(`q-list-${subId}`);
+        if (!listEl) return;
+        const preset = getPresetForSubject(subId);
+        const rows = formDetailsDraft[subId] || [];
+
+        listEl.innerHTML = rows.map((q, idx) => {
+          const topicOptions = [...new Set([...preset.topics, q.topic])].map(t =>
+            `<option value="${escapeHtml(t)}" ${t === q.topic ? 'selected' : ''}>${escapeHtml(t)}</option>`
+          ).join('');
+
+          return `
+            <div class="p-2 rounded-xl border ${q.excluded ? 'bg-slate-100/80 border-slate-200 opacity-60' : 'bg-white border-slate-200'} space-y-1.5">
+              <div class="flex items-center justify-between gap-1.5">
+                <input type="text" value="${escapeHtml(q.qName)}" data-action="q-field" data-sub="${escapeHtml(subId)}" data-idx="${idx}" data-field="qName" class="sm-compact w-24 font-bold text-navy-900 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1">
+                <label class="flex items-center gap-1 text-[10px] font-bold text-slate-500 cursor-pointer shrink-0">
+                  <input type="checkbox" ${q.excluded ? 'checked' : ''} data-action="q-field" data-sub="${escapeHtml(subId)}" data-idx="${idx}" data-field="excluded" class="rounded w-3.5 h-3.5">
+                  未選択(除外)
+                </label>
+              </div>
+              <select data-action="q-field" data-sub="${escapeHtml(subId)}" data-idx="${idx}" data-field="topic" ${q.excluded ? 'disabled' : ''} class="sm-compact w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 font-medium text-navy-900">
+                ${topicOptions}
+              </select>
+              <div class="grid grid-cols-3 gap-1.5 items-center">
+                <div class="flex items-center gap-1">
+                  <span class="text-[10px] text-slate-500 shrink-0">得点</span>
+                  <input type="number" min="0" max="${q.max}" value="${q.score}" ${q.excluded ? 'disabled' : ''} data-action="q-field" data-sub="${escapeHtml(subId)}" data-idx="${idx}" data-field="score" placeholder="-" class="sm-compact w-full text-right font-extrabold bg-blue-50/50 border border-blue-200 rounded-lg px-1.5 py-1">
+                </div>
+                <div class="flex items-center gap-1">
+                  <span class="text-[10px] text-slate-500 shrink-0">満点</span>
+                  <input type="number" min="1" value="${q.max}" ${q.excluded ? 'disabled' : ''} data-action="q-field" data-sub="${escapeHtml(subId)}" data-idx="${idx}" data-field="max" class="sm-compact w-full text-right font-bold bg-slate-50 border border-slate-200 rounded-lg px-1.5 py-1">
+                </div>
+                <div class="flex items-center gap-1">
+                  <span class="text-[10px] text-slate-500 shrink-0">分</span>
+                  <input type="number" min="0" value="${q.time}" ${q.excluded ? 'disabled' : ''} data-action="q-field" data-sub="${escapeHtml(subId)}" data-idx="${idx}" data-field="time" placeholder="${q.targetTime}" class="sm-compact w-full text-right font-bold bg-amber-50/50 border border-amber-200 rounded-lg px-1.5 py-1">
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function syncSubjectFromDetails(subId, triggerTotal) {
+        const rows = formDetailsDraft[subId] || [];
+        const activeRows = rows.filter(q => !q.excluded);
+        const hasAnyScore = activeRows.some(q => q.score !== '' && q.score !== null && q.score !== undefined);
+        const hasAnyTime = activeRows.some(q => q.time !== '' && q.time !== null && q.time !== undefined);
+
+        const scoreInp = document.getElementById(`sub-score-${subId}`);
+        const autoBadge = document.getElementById(`auto-badge-${subId}`);
+        if (hasAnyScore && scoreInp) {
+          const sum = activeRows.reduce((s, q) => s + (q.score !== '' && q.score !== null ? Number(q.score) : 0), 0);
+          scoreInp.value = sum;
+          if (autoBadge) autoBadge.classList.remove('hidden');
+        } else if (autoBadge) {
+          autoBadge.classList.add('hidden');
+        }
+
+        const timeSummary = document.getElementById(`time-summary-${subId}`);
+        const preset = getPresetForSubject(subId);
+        if (hasAnyTime && timeSummary) {
+          const sumTime = activeRows.reduce((s, q) => s + (q.time !== '' && q.time !== null ? Number(q.time) : 0), 0);
+          const over = sumTime > preset.timeLimit;
+          timeSummary.textContent = `合計${sumTime}分 / 制限${preset.timeLimit}分${over ? ' ⚠超過' : ''}`;
+          timeSummary.className = over ? 'font-extrabold text-rose-600' : 'font-bold text-emerald-600';
+        } else if (timeSummary) {
+          timeSummary.textContent = `制限${preset.timeLimit}分`;
+          timeSummary.className = 'font-bold text-slate-500';
+        }
+
+        if (triggerTotal) updateLiveFormCalc();
+      }
+
+      function updateLiveFormCalc() {
+        let total = 0;
+        document.querySelectorAll('.rec-score-input').forEach(inp => {
+          const max = Number(inp.dataset.max);
+          let val = inp.value === '' ? null : Number(inp.value);
+          if (val !== null) {
+            if (val > max) { val = max; inp.value = max; }
+            if (val < 0) { val = 0; inp.value = 0; }
+            total += val;
+          }
+        });
+        const cutoff = Number(state.settings.cutoffScore) || 780;
+        const totalTarget = getTotalTarget();
+        document.getElementById('form-live-total').textContent = total;
+        document.getElementById('form-live-max').textContent = getTotalMax();
+
+        const cEl = document.getElementById('form-live-cutoff');
+        cEl.textContent = `足切 ${formatDiff(total - cutoff)}`;
+        cEl.className = `font-bold px-2 py-0.5 rounded-md ${total - cutoff >= 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}`;
+
+        const tEl = document.getElementById('form-live-target');
+        tEl.textContent = `目標 ${formatDiff(total - totalTarget)}`;
+        tEl.className = `font-bold px-2 py-0.5 rounded-md ${total - totalTarget >= 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}`;
+      }
+
+      function saveRecord() {
+        const editId = document.getElementById('rec-id').value;
+        const scores = {};
+        const memos = {};
+        const details = {};
+
+        document.querySelectorAll('.rec-score-input').forEach(inp => {
+          scores[inp.dataset.sub] = inp.value === '' ? null : Number(inp.value);
+        });
+        document.querySelectorAll('.rec-memo-input').forEach(inp => {
+          memos[inp.dataset.memoId] = inp.value.trim();
+        });
+
+        state.settings.subjects.forEach(sub => {
+          const rows = formDetailsDraft[sub.id] || [];
+          const hasInput = rows.some(q => !q.excluded && ((q.score !== '' && q.score !== null) || (q.time !== '' && q.time !== null)));
+          if (hasInput) {
+            details[sub.id] = rows.map(q => ({
+              qName: q.qName,
+              topic: q.topic,
+              score: q.score === '' || q.score === null ? null : Number(q.score),
+              max: Number(q.max) || 0,
+              time: q.time === '' || q.time === null ? null : Number(q.time),
+              targetTime: Number(q.targetTime) || 0,
+              excluded: !!q.excluded
+            }));
+          }
+        });
+
+        const recObj = {
+          id: editId || ('rec_' + Date.now()),
+          date: document.getElementById('rec-date').value,
+          material: document.getElementById('rec-material').value.trim(),
+          tag: document.getElementById('rec-tag').value,
+          scores,
+          memos,
+          details,
+          overallMemo: document.getElementById('rec-overall-memo').value.trim()
+        };
+
+        const completeNow = isRecordComplete(recObj);
+        if (editId) {
+          const idx = state.records.findIndex(r => r.id === editId);
+          if (idx !== -1) state.records[idx] = recObj;
+          showToast(completeNow ? '更新しました（全科目揃い・AI分析OK）' : '演習記録を更新しました');
+        } else {
+          state.records.push(recObj);
+          showToast(completeNow ? '保存しました（全科目揃い・AI分析OK）' : '演習記録を追加しました');
+        }
+
+        saveState();
+        closeModal('modal-record');
+        renderAll();
+      }
+
+      // ==================== 詳細シートモーダル ====================
+      function openDetailModal(recId) {
+        const rec = state.records.find(r => r.id === recId);
+        if (!rec) return;
+
+        const total = calcRecordTotal(rec);
+        const totalTarget = getTotalTarget();
+        const cutoff = Number(state.settings.cutoffScore) || 780;
+        const complete = isRecordComplete(rec);
+
+        document.getElementById('detail-title').textContent = rec.material;
+        document.getElementById('detail-subtitle').textContent = `${rec.date} ｜ ${rec.tag || rec.roundMode || '演習'}${complete ? ' ｜ 全科目入力済' : ` ｜ ${getEnteredSubjectCount(rec)}/${state.settings.subjects.length}科目`}`;
+
+        const rowsHtml = state.settings.subjects.map(sub => {
+          const score = rec.scores ? rec.scores[sub.id] : null;
+          const hasScore = score !== null && score !== undefined && score !== '';
+          const diff = hasScore ? Number(score) - Number(sub.target) : null;
+          const memo = rec.memos && rec.memos[sub.id] ? rec.memos[sub.id] : '';
+          const qList = rec.details && Array.isArray(rec.details[sub.id]) ? rec.details[sub.id].filter(q => !q.excluded) : [];
+          const hasDetail = qList.length > 0;
+
+          let detailSubRow = '';
+          if (hasDetail) {
+            const items = qList.map(q => {
+              const pct = (q.score !== null && q.max > 0) ? Math.round((q.score / q.max) * 100) : null;
+              const pctColor = pct === null ? 'text-slate-400' : (pct >= 85 ? 'text-emerald-600' : (pct >= 70 ? 'text-amber-600' : 'text-rose-600'));
+              const timeDiff = (q.time !== null && q.targetTime) ? (q.time - q.targetTime) : null;
+              const timeText = q.time !== null ? `${q.time}分${timeDiff !== null ? ` (${formatDiff(timeDiff)}分)` : ''}` : '-';
+              const timeColor = timeDiff !== null && timeDiff > 0 ? 'text-rose-600 font-bold' : 'text-slate-500';
+
+              return `
+                <div class="flex items-center justify-between gap-2 py-1 border-b border-slate-100 last:border-0 text-[11px]">
+                  <div class="truncate">
+                    <span class="font-bold text-navy-900">${escapeHtml(q.qName)}</span>
+                    <span class="text-slate-600 ml-1">${escapeHtml(q.topic)}</span>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="font-extrabold ${pctColor}">${q.score !== null ? `${q.score}/${q.max} (${pct}%)` : '-'}</span>
+                    <span class="text-[10px] ${timeColor}">${timeText}</span>
+                  </div>
+                </div>
+              `;
+            }).join('');
+
+            detailSubRow = `
+              <tr id="detail-exp-${escapeHtml(sub.id)}" class="hidden bg-blue-50/40">
+                <td colspan="5" class="px-3 py-2">${items}</td>
+              </tr>
+            `;
+          }
+
+          return `
+            <tr class="border-b border-slate-200 align-top ${hasDetail ? 'cursor-pointer hover:bg-slate-50' : ''}" ${hasDetail ? `data-action="toggle-detail-exp" data-sub="${escapeHtml(sub.id)}"` : ''}>
+              <td class="py-2.5 pr-1.5 font-bold text-navy-900 whitespace-nowrap">
+                ${escapeHtml(sub.name)}${hasDetail ? ' <span class="text-[10px] text-blue-600">▾</span>' : ''}
+              </td>
+              <td class="py-2.5 px-1.5 text-right font-extrabold text-navy-900 whitespace-nowrap">${hasScore ? score : '-'}</td>
+              <td class="py-2.5 px-1.5 text-right text-slate-400 whitespace-nowrap">${sub.target}</td>
+              <td class="py-2.5 px-1.5 text-right font-bold whitespace-nowrap ${hasScore ? getDiffColor(diff) : 'text-slate-300'}">${hasScore ? formatDiff(diff) : '-'}</td>
+              <td class="py-2.5 pl-2 text-[11px] text-slate-700 leading-relaxed">${memo ? escapeHtml(memo) : '<span class="text-slate-300">-</span>'}</td>
+            </tr>
+            ${detailSubRow}
+          `;
+        }).join('');
+
+        document.getElementById('detail-body').innerHTML = `
+          <div class="grid grid-cols-3 gap-2">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-center">
+              <div class="text-[10px] text-slate-500">合計得点</div>
+              <div class="text-lg font-extrabold text-navy-900">${total}</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-center">
+              <div class="text-[10px] text-slate-500">足切り (${cutoff})</div>
+              <div class="text-sm font-extrabold mt-0.5 ${total - cutoff >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${formatDiff(total - cutoff)}</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-center">
+              <div class="text-[10px] text-slate-500">目標 (${totalTarget})</div>
+              <div class="text-sm font-extrabold mt-0.5 ${getDiffColor(total - totalTarget)}">${formatDiff(total - totalTarget)}</div>
+            </div>
+          </div>
+          <p class="text-[10px] text-blue-600 font-bold">※「▾」がある科目行をタップすると分野別得点・所要時間が展開します</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs">
+              <thead>
+                <tr class="border-b-2 border-navy-900 text-[10px] text-slate-500">
+                  <th class="text-left py-1.5">科目</th>
+                  <th class="text-right px-1.5 py-1.5">得点</th>
+                  <th class="text-right px-1.5 py-1.5">目標</th>
+                  <th class="text-right px-1.5 py-1.5">差</th>
+                  <th class="text-left pl-2 py-1.5">反省メモ</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+          ${rec.overallMemo ? `<div class="bg-amber-50 border border-amber-200 rounded-xl p-3"><div class="text-[10px] font-bold text-amber-800 mb-1">総合メモ</div><p class="text-xs text-slate-700 whitespace-pre-wrap">${escapeHtml(rec.overallMemo)}</p></div>` : ''}
+        `;
+
+        const aiBtn = document.getElementById('detail-btn-ai');
+        aiBtn.dataset.id = rec.id;
+        aiBtn.className = complete
+          ? 'bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 shadow-sm transition'
+          : 'bg-slate-200 hover:bg-slate-300 text-navy-900 text-xs font-bold px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition';
+
+        document.getElementById('detail-btn-edit').dataset.id = rec.id;
+        document.getElementById('detail-btn-delete').dataset.id = rec.id;
+        openModal('modal-detail');
+      }
+
+      // ==================== AI分析プロンプトモーダル ====================
+      function openAiPromptModal(recId) {
+        const rec = state.records.find(r => r.id === recId);
+        if (!rec) return;
+
+        document.getElementById('ai-prompt-rec-id').value = rec.id;
+        const complete = isRecordComplete(rec);
+        const entered = getEnteredSubjectCount(rec);
+        document.getElementById('ai-prompt-subtitle').textContent = `${rec.material}（${rec.date}）｜${complete ? '全科目完了' : `入力済 ${entered}/${state.settings.subjects.length}科目`}`;
+
+        selectedAiDifficulty = '指定なし';
+        document.getElementById('ai-prompt-note').value = '';
+
+        const otherCompletedCount = state.records.filter(r => r.id !== rec.id && isRecordComplete(r)).length;
+        document.getElementById('ai-opt-compare').checked = otherCompletedCount > 0;
+        document.getElementById('ai-opt-weakness').checked = false;
+
+        renderAiDifficultyChips();
+        refreshAiPromptText();
+        openModal('modal-ai-prompt');
+      }
+
+      function renderAiDifficultyChips() {
+        document.getElementById('ai-difficulty-chips').innerHTML = AI_DIFFICULTY_OPTIONS.map(opt => {
+          const active = opt === selectedAiDifficulty;
+          return `<button type="button" data-action="select-ai-difficulty" data-val="${escapeHtml(opt)}" class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl border transition ${active ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'}">${escapeHtml(opt)}</button>`;
+        }).join('');
+      }
+
+      function refreshAiPromptText() {
+        const recId = document.getElementById('ai-prompt-rec-id').value;
+        const rec = state.records.find(r => r.id === recId);
+        if (!rec) return;
+
+        const text = buildAiAnalysisPrompt(rec, {
+          difficulty: selectedAiDifficulty,
+          note: document.getElementById('ai-prompt-note').value.trim(),
+          includeCompare: document.getElementById('ai-opt-compare').checked,
+          includeWeakness: document.getElementById('ai-opt-weakness').checked
+        });
+        document.getElementById('ai-prompt-output').value = text;
+        document.getElementById('ai-prompt-chars').textContent = `${text.length}文字`;
+      }
+
+      function buildAiAnalysisPrompt(rec, options) {
+        const total = calcRecordTotal(rec);
+        const totalMax = getTotalMax();
+        const totalTarget = getTotalTarget();
+        const cutoff = Number(state.settings.cutoffScore) || 780;
+        const complete = isRecordComplete(rec);
+        const enteredCount = getEnteredSubjectCount(rec);
+        const daysLeft = getDaysRemaining();
+
+        const enteredSubs = state.settings.subjects.map(sub => {
+          const val = rec.scores ? rec.scores[sub.id] : null;
+          const hasScore = val !== null && val !== undefined && val !== '';
+          return { ...sub, score: hasScore ? Number(val) : null, diff: hasScore ? Number(val) - Number(sub.target) : null };
+        }).filter(s => s.score !== null);
+
+        const gapTop3 = [...enteredSubs].sort((a, b) => a.diff - b.diff).slice(0, 3);
+
+        const lines = [
+          '以下の共通テスト演習結果を分析し、次の3点を具体的かつ簡潔に提示してください。',
+          '1. 科目ごとの復習優先順位と時間配分（捨てるべき復習も含めて）',
+          '2. 大問・分野別データおよび所要時間から読み取れる失点原因・ボトルネック',
+          '3. 次回の演習までに実行すべき具体的な改善アクション',
+          '',
+          '【受験前提・基本情報】',
+          `・志望：${state.settings.schoolName || '未設定'}（本番まであと${daysLeft}日）`,
+          `・実施回：${rec.material}（実施日：${rec.date} / 種別：${rec.tag || rec.roundMode || '演習'}）`
+        ];
+
+        if (complete) {
+          lines.push(`・総合結果：${total} / ${totalMax}点（目標${totalTarget}点比 ${formatDiff(total - totalTarget)} / 足切り${cutoff}点比 ${formatDiff(total - cutoff)}）`);
+        } else {
+          const partialMax = enteredSubs.reduce((s, x) => s + Number(x.max), 0);
+          const partialTarget = enteredSubs.reduce((s, x) => s + Number(x.target), 0);
+          lines.push(`・入力状況：${enteredCount} / ${state.settings.subjects.length}科目のみ実施（部分受験）`);
+          lines.push(`・実施科目合計：${total} / ${partialMax}点（実施科目目標${partialTarget}点比 ${formatDiff(total - partialTarget)}）`);
+        }
+        if (gapTop3.length > 0) lines.push(`・目標ギャップ上位：${gapTop3.map(s => `${s.name}(${formatDiff(s.diff)})`).join('、')}`);
+        if (options.difficulty && options.difficulty !== '指定なし') lines.push(`・難易度感：${options.difficulty}`);
+        if (options.note) lines.push(`・補足メモ：${options.note}`);
+        if (rec.overallMemo) lines.push(`・総合メモ：${rec.overallMemo}`);
+        lines.push('');
+
+        lines.push('【科目別・大問（分野）別内訳】');
+        enteredSubs.forEach(sub => {
+          const preset = getPresetForSubject(sub.id);
+          const qList = (rec.details && Array.isArray(rec.details[sub.id])) ? rec.details[sub.id].filter(q => !q.excluded) : [];
+          const scoredQs = qList.filter(q => q.score !== null && q.score !== undefined && q.score !== '');
+          const timedQs = qList.filter(q => q.time !== null && q.time !== undefined && q.time !== '');
+
+          let timeHeader = '';
+          if (timedQs.length > 0) {
+            const sumTime = timedQs.reduce((s, q) => s + Number(q.time), 0);
+            const over = sumTime - preset.timeLimit;
+            timeHeader = ` ｜ 所要時間：${sumTime}/${preset.timeLimit}分${over > 0 ? ` [⚠制限超過 +${over}分]` : ''}`;
+          }
+
+          const pctSub = sub.max > 0 ? Math.round((sub.score / sub.max) * 100) : 0;
+          lines.push(`■ ${sub.name}：${sub.score} / ${sub.max}点（${pctSub}% / 目標${sub.target}点比 ${formatDiff(sub.diff)}）${timeHeader}`);
+
+          if (scoredQs.length > 0 || timedQs.length > 0) {
+            qList.forEach(q => {
+              const hasQScore = q.score !== null && q.score !== undefined && q.score !== '';
+              const hasQTime = q.time !== null && q.time !== undefined && q.time !== '';
+              if (!hasQScore && !hasQTime) return;
+
+              const qPct = (hasQScore && q.max > 0) ? Math.round((q.score / q.max) * 100) : null;
+              const scoreStr = hasQScore ? `${q.score}/${q.max}点(${qPct}%)` : '未採点';
+              let timeStr = '';
+              const flags = [];
+              if (qPct !== null && qPct < 70) flags.push('弱点');
+              if (hasQTime) {
+                const tDiff = q.targetTime ? (Number(q.time) - Number(q.targetTime)) : null;
+                timeStr = ` ｜ ${q.time}分` + (q.targetTime ? `/目安${q.targetTime}分(${formatDiff(tDiff)}分)` : '');
+                if (tDiff !== null && tDiff > 0) flags.push('時間超過');
+              }
+              const flagStr = flags.length ? ` [${flags.join('・')}]` : '';
+              lines.push(`  - ${q.qName}（${q.topic}）：${scoreStr}${timeStr}${flagStr}`);
+            });
+          }
+
+          const subMemo = rec.memos && rec.memos[sub.id] ? rec.memos[sub.id].trim() : '';
+          if (subMemo) lines.push(`  - 反省メモ：${subMemo}`);
+        });
+
+        if (options.includeCompare) {
+          const pastCompleted = [...state.records]
+            .filter(r => r.id !== rec.id && isRecordComplete(r))
+            .sort((a, b) => a.date.localeCompare(b.date))
+            .slice(-2);
+          if (pastCompleted.length > 0) {
+            lines.push('');
+            lines.push('【参考：過去の全科目完了回との推移】');
+            pastCompleted.forEach(p => {
+              const pTotal = calcRecordTotal(p);
+              const subSummary = state.settings.subjects.map(s => `${s.name}:${p.scores[s.id]}`).join(' / ');
+              lines.push(`・${p.date} ${p.material}：計${pTotal}点（${subSummary}）`);
+            });
+          }
+        }
+
+        if (options.includeWeakness) {
+          const activeWeak = state.weaknesses.filter(w => !(w.step1 && w.step2 && w.step3));
+          if (activeWeak.length > 0) {
+            lines.push('');
+            lines.push('【参考：現在登録中の未克服弱点リスト】');
+            activeWeak.slice(0, 10).forEach(w => {
+              const sub = state.settings.subjects.find(s => s.id === w.subjectId);
+              lines.push(`・[${sub ? sub.name : '全般'}] ${w.topic}`);
+            });
+          }
+        }
+        return lines.join('\n');
+      }
+
+      // ==================== タブ2：分析 ====================
+      function setAnalysisSubTab(subTab) {
+        currentAnalysisSubTab = subTab;
+        const activeCls = 'flex items-center justify-center text-center leading-tight py-2 px-1 rounded-lg text-xs font-bold transition bg-white text-navy-900 shadow-sm';
+        const inactiveCls = 'flex items-center justify-center text-center leading-tight py-2 px-1 rounded-lg text-xs font-bold transition text-slate-600';
+
+        document.getElementById('subtab-btn-trend').className = subTab === 'trend' ? activeCls : inactiveCls;
+        document.getElementById('subtab-btn-topic').className = subTab === 'topic' ? activeCls : inactiveCls;
+        document.getElementById('subtab-btn-memo').className = subTab === 'memo' ? activeCls : inactiveCls;
+
+        document.getElementById('analysis-sub-trend').classList.toggle('hidden', subTab !== 'trend');
+        document.getElementById('analysis-sub-topic').classList.toggle('hidden', subTab !== 'topic');
+        document.getElementById('analysis-sub-memo').classList.toggle('hidden', subTab !== 'memo');
+        renderAnalysisTab();
+      }
+
+      function renderAnalysisTab() {
+        if (currentAnalysisSubTab === 'trend') renderTrendSubTab();
+        else if (currentAnalysisSubTab === 'topic') renderTopicSubTab();
+        else renderMemoSubTab();
+        safeCreateIcons();
+      }
+
+      // --- サブタブA：推移・急務 ---
+      function renderTrendSubTab() {
+        const filterEl = document.getElementById('chart-subject-filter');
+        const prev = filterEl.value || 'total';
+        filterEl.innerHTML = `<option value="total">合計点（${getTotalMax()}点）</option>` +
+          state.settings.subjects.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join('');
+        filterEl.value = prev;
+
+        const sorted = [...state.records].sort((a, b) => a.date.localeCompare(b.date));
+        const emptyMsg = document.getElementById('chart-empty-msg');
+
+        if (sorted.length === 0) {
+          emptyMsg.classList.remove('hidden');
+          if (scoreChartInstance) { scoreChartInstance.destroy(); scoreChartInstance = null; }
+        } else {
+          emptyMsg.classList.add('hidden');
+          drawTrendChart(sorted, filterEl.value);
+        }
+
+        const urgentEl = document.getElementById('urgent-subjects-list');
+        if (sorted.length === 0) {
+          urgentEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">記録を追加すると急務科目が自動診断されます。</p>`;
+          return;
+        }
+        const recent = sorted.slice(-3);
+        const stats = state.settings.subjects.map(sub => {
+          const vals = recent.map(r => r.scores ? r.scores[sub.id] : null).filter(v => v !== null && v !== undefined && v !== '').map(Number);
+          const avg = vals.length ? Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 10) / 10 : null;
+          return { ...sub, avg, gap: avg !== null ? Math.round((avg - sub.target) * 10) / 10 : null };
+        }).filter(s => s.avg !== null).sort((a, b) => a.gap - b.gap);
+
+        urgentEl.innerHTML = stats.map((s, idx) => {
+          const pct = Math.min(100, Math.max(0, Math.round((s.avg / s.target) * 100)));
+          const barColor = s.gap >= 0 ? 'bg-emerald-500' : (s.gap >= -10 ? 'bg-amber-500' : 'bg-rose-500');
+          return `
+            <div class="p-2.5 rounded-xl border ${s.gap < 0 && idx < 3 ? 'bg-rose-50/50 border-rose-200' : 'bg-slate-50 border-slate-200'}">
+              <div class="flex items-center justify-between text-xs mb-1">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-extrabold shrink-0 ${idx < 3 && s.gap < 0 ? 'bg-rose-500 text-white' : 'bg-slate-200 text-slate-700'}">${idx + 1}</span>
+                  <span class="font-extrabold text-navy-900 truncate">${escapeHtml(s.name)}</span>
+                </div>
+                <div class="shrink-0">
+                  <span class="font-bold text-slate-600">平均${s.avg}</span> / <span class="text-slate-400">目標${s.target}</span>
+                  <span class="ml-1 font-extrabold ${getDiffColor(s.gap)}">(${formatDiff(s.gap)})</span>
+                </div>
+              </div>
+              <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden"><div class="h-full ${barColor} rounded-full" style="width:${pct}%"></div></div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function drawTrendChart(records, filterKey) {
+        const labels = records.map((r, i) => `#${i + 1} ${r.date.slice(5).replace('-', '/')}`);
+        let datasets = [], yMax = 1000, pts = [];
+
+        if (filterKey === 'total') {
+          pts = records.map(r => calcRecordTotal(r));
+          yMax = getTotalMax();
+          const t = getTotalTarget(), c = Number(state.settings.cutoffScore) || 780;
+          datasets = [
+            { label: '合計点', data: pts, borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.08)', borderWidth: 3, pointBackgroundColor: '#10b981', pointRadius: 5, tension: 0.2, fill: true },
+            { label: `目標(${t})`, data: labels.map(() => t), borderColor: '#f59e0b', borderWidth: 2, borderDash: [6, 4], pointRadius: 0 },
+            { label: `足切り(${c})`, data: labels.map(() => c), borderColor: '#f43f5e', borderWidth: 2, borderDash: [4, 4], pointRadius: 0 }
+          ];
+        } else {
+          const sub = state.settings.subjects.find(s => s.id === filterKey);
+          if (!sub) return;
+          yMax = sub.max;
+          pts = records.map(r => (r.scores && r.scores[sub.id] !== null && r.scores[sub.id] !== undefined) ? Number(r.scores[sub.id]) : null);
+          datasets = [
+            { label: sub.name, data: pts, borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.08)', borderWidth: 3, pointRadius: 5, tension: 0.2, spanGaps: true, fill: true },
+            { label: `目標(${sub.target})`, data: labels.map(() => sub.target), borderColor: '#f59e0b', borderWidth: 2, borderDash: [6, 4], pointRadius: 0 }
+          ];
+        }
+
+        const numericPts = pts.filter(v => v !== null && !isNaN(v));
+        scoreChartInstance = safeRenderChart('scoreChart', {
+          type: 'line',
+          data: { labels, datasets },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11, weight: 'bold' } } } },
+            scales: {
+              y: { suggestedMin: filterKey === 'total' ? Math.max(0, Math.min(...numericPts, 600) - 50) : 0, suggestedMax: yMax, grid: { color: '#e2e8f0' } },
+              x: { grid: { display: false } }
+            }
+          }
+        }, scoreChartInstance);
+      }
+
+      // --- サブタブB：分野・時間 ---
+      function aggregateTopicStats() {
+        const map = new Map();
+        state.records.forEach(rec => {
+          if (!rec.details) return;
+          state.settings.subjects.forEach((sub, subIdx) => {
+            const qList = rec.details[sub.id];
+            if (!Array.isArray(qList)) return;
+            qList.forEach((q, qIdx) => {
+              if (q.excluded) return;
+              const hasScore = q.score !== null && q.score !== undefined && q.score !== '' && q.max > 0;
+              const hasTime = q.time !== null && q.time !== undefined && q.time !== '';
+              if (!hasScore && !hasTime) return;
+
+              const key = `${sub.id}__${q.topic}`;
+              if (!map.has(key)) {
+                map.set(key, {
+                  subjectId: sub.id, subjectName: sub.name, topic: q.topic,
+                  orderKey: subIdx * 100 + qIdx,
+                  scoreSum: 0, maxSum: 0, scoreCount: 0,
+                  timeSum: 0, targetTimeSum: 0, timeCount: 0
+                });
+              }
+              const entry = map.get(key);
+              if (hasScore) { entry.scoreSum += Number(q.score); entry.maxSum += Number(q.max); entry.scoreCount++; }
+              if (hasTime) { entry.timeSum += Number(q.time); entry.targetTimeSum += Number(q.targetTime || 0); entry.timeCount++; }
+            });
+          });
+        });
+
+        return Array.from(map.values()).map(e => {
+          const avgRate = e.maxSum > 0 ? Math.round((e.scoreSum / e.maxSum) * 1000) / 10 : null;
+          const avgTime = e.timeCount > 0 ? Math.round((e.timeSum / e.timeCount) * 10) / 10 : null;
+          const avgTargetTime = e.timeCount > 0 ? Math.round((e.targetTimeSum / e.timeCount) * 10) / 10 : null;
+          const timeDiff = (avgTime !== null && avgTargetTime !== null && avgTargetTime > 0) ? Math.round((avgTime - avgTargetTime) * 10) / 10 : null;
+          return { ...e, avgRate, avgTime, avgTargetTime, timeDiff, count: Math.max(e.scoreCount, e.timeCount) };
+        });
+      }
+
+      function renderTopicSubTab() {
+        const subFilterEl = document.getElementById('topic-subject-filter');
+        const prevSub = subFilterEl.value || 'all';
+        subFilterEl.innerHTML = `<option value="all">全科目</option>` +
+          state.settings.subjects.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join('');
+        subFilterEl.value = prevSub;
+
+        const allStats = aggregateTopicStats();
+        const weakTop5 = allStats.filter(x => x.avgRate !== null).sort((a, b) => a.avgRate - b.avgRate).slice(0, 5);
+        const slowTop5 = allStats.filter(x => x.timeDiff !== null && x.timeDiff > 0).sort((a, b) => b.timeDiff - a.timeDiff).slice(0, 5);
+
+        document.getElementById('top-weak-topics').innerHTML = weakTop5.length
+          ? weakTop5.map((x, i) => `
+            <div class="flex items-center justify-between text-[11px] bg-rose-50/70 px-2.5 py-1.5 rounded-lg">
+              <span class="truncate pr-2 font-bold text-navy-900">${i + 1}. [${escapeHtml(x.subjectName)}] ${escapeHtml(x.topic)}</span>
+              <span class="font-extrabold text-rose-600 shrink-0">${x.avgRate}%</span>
+            </div>`).join('')
+          : `<p class="text-[11px] text-slate-400">分野別得点を記録すると表示されます</p>`;
+
+        document.getElementById('top-slow-topics').innerHTML = slowTop5.length
+          ? slowTop5.map((x, i) => `
+            <div class="flex items-center justify-between text-[11px] bg-amber-50/70 px-2.5 py-1.5 rounded-lg">
+              <span class="truncate pr-2 font-bold text-navy-900">${i + 1}. [${escapeHtml(x.subjectName)}] ${escapeHtml(x.topic)}</span>
+              <span class="font-extrabold text-amber-700 shrink-0">+${x.timeDiff}分</span>
+            </div>`).join('')
+          : `<p class="text-[11px] text-slate-400">目安時間を超過している分野はありません</p>`;
+
+        const selectedSub = subFilterEl.value;
+        const sortMode = document.getElementById('topic-sort-filter').value;
+        let filtered = selectedSub === 'all' ? [...allStats] : allStats.filter(x => x.subjectId === selectedSub);
+
+        if (sortMode === 'weak') filtered.sort((a, b) => (a.avgRate ?? 999) - (b.avgRate ?? 999));
+        else if (sortMode === 'strong') filtered.sort((a, b) => (b.avgRate ?? -1) - (a.avgRate ?? -1));
+        else if (sortMode === 'slow') filtered.sort((a, b) => (b.timeDiff ?? -999) - (a.timeDiff ?? -999));
+        else filtered.sort((a, b) => a.orderKey - b.orderKey);
+
+        const chartWrap = document.getElementById('topic-chart-wrapper');
+        if (selectedSub !== 'all' && filtered.some(x => x.avgRate !== null)) {
+          chartWrap.classList.remove('hidden');
+          const items = filtered.filter(x => x.avgRate !== null);
+          topicChartInstance = safeRenderChart('topicBarChart', {
+            type: 'bar',
+            data: {
+              labels: items.map(x => x.topic.length > 11 ? x.topic.slice(0, 11) + '…' : x.topic),
+              datasets: [{
+                label: '平均得点率 (%)',
+                data: items.map(x => x.avgRate),
+                backgroundColor: items.map(x => x.avgRate >= 85 ? '#10b981' : (x.avgRate >= 70 ? '#f59e0b' : '#f43f5e')),
+                borderRadius: 6
+              }]
+            },
+            options: {
+              indexAxis: 'y',
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                x: { min: 0, max: 100, grid: { color: '#e2e8f0' }, ticks: { callback: v => v + '%' } },
+                y: { grid: { display: false }, ticks: { font: { size: 10, weight: 'bold' } } }
+              }
+            }
+          }, topicChartInstance);
+        } else {
+          chartWrap.classList.add('hidden');
+          if (topicChartInstance) { topicChartInstance.destroy(); topicChartInstance = null; }
+        }
+
+        const listEl = document.getElementById('topic-cards-list');
+        if (filtered.length === 0) {
+          listEl.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center border border-slate-200 text-xs text-slate-400">分野別・大問別の記録がまだありません。</div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(x => {
+          const rate = x.avgRate;
+          let badge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">未採点</span>`;
+          let barColor = 'bg-slate-400';
+          if (rate !== null) {
+            if (rate < 70) { badge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">🔴 弱点</span>`; barColor = 'bg-rose-500'; }
+            else if (rate < 85) { badge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">🟠 あと一歩</span>`; barColor = 'bg-amber-500'; }
+            else { badge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">🟢 得意</span>`; barColor = 'bg-emerald-500'; }
+          }
+
+          const timeStr = x.avgTime !== null
+            ? `平均 ${x.avgTime}分 / 目安 ${x.avgTargetTime}分 <span class="${x.timeDiff > 0 ? 'text-rose-600 font-extrabold' : 'text-emerald-600 font-bold'}">(${formatDiff(x.timeDiff)}分)</span>`
+            : '時間未記録';
+
+          return `
+            <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 mb-0.5">
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-navy-900 text-white">${escapeHtml(x.subjectName)}</span>
+                    ${badge}
+                    <span class="text-[10px] text-slate-400">${x.count}回</span>
+                  </div>
+                  <h4 class="text-xs font-extrabold text-navy-900">${escapeHtml(x.topic)}</h4>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-base font-extrabold text-navy-900">${rate !== null ? rate + '%' : '-'}</div>
+                </div>
+              </div>
+              ${rate !== null ? `<div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full ${barColor} rounded-full" style="width:${Math.min(100, rate)}%"></div></div>` : ''}
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <div class="text-[11px] text-slate-600">⏱ ${timeStr}</div>
+                <button type="button" data-action="quick-add-weakness" data-sub="${escapeHtml(x.subjectId)}" data-val="${escapeHtml(x.topic)}" class="text-[10px] font-bold text-blue-600 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-lg shrink-0">
+                  ＋ 弱点リストへ
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // ==================== サブタブC：本番前まとめ（高精度文分割＆3カテゴリ自動分類） ====================
+      const MEMO_CATEGORIES = [
+        { id: 'mistake', label: 'あるあるミス', short: 'ミス', icon: '🔴', headerCls: 'text-rose-700', boxCls: 'border-rose-200/80 bg-rose-50/30' },
+        { id: 'knowledge', label: '以前足りていなかった知識', short: '知識', icon: '📚', headerCls: 'text-amber-800', boxCls: 'border-amber-200/80 bg-amber-50/30' },
+        { id: 'mindset', label: '解く際に意識すべきこと', short: '意識', icon: '🎯', headerCls: 'text-emerald-700', boxCls: 'border-emerald-200/80 bg-emerald-50/30' }
+      ];
+
+      /**
+       * 括弧 (...) （...） 「...」 の内側や小数点を保護しながら
+       * 改行・全角スペース・連続半角スペース・中黒・句点・感嘆符で安全に文分割する
+       */
+      function splitMemoTextAccurately(rawText) {
+        if (!rawText || typeof rawText !== 'string') return [];
+        const text = rawText.replace(/\r\n/g, '\n').trim();
+        if (!text) return [];
+
+        const chunks = [];
+        let buf = '';
+        let depthRound = 0;
+        let depthFullRound = 0;
+        let depthQuote = 0;
+
+        const flush = () => {
+          const trimmed = buf.trim().replace(/^・+/, '').trim();
+          if (trimmed) chunks.push(trimmed);
+          buf = '';
+        };
+
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          const next = text[i + 1] || '';
+
+          if (ch === '(') depthRound++;
+          else if (ch === ')' && depthRound > 0) depthRound--;
+          else if (ch === '（') depthFullRound++;
+          else if (ch === '）' && depthFullRound > 0) depthFullRound--;
+          else if (ch === '「') depthQuote++;
+          else if (ch === '」' && depthQuote > 0) depthQuote--;
+
+          const insideBracket = depthRound > 0 || depthFullRound > 0 || depthQuote > 0;
+
+          if (!insideBracket) {
+            if (ch === '\n' || ch === '　') {
+              flush();
+              continue;
+            }
+            if (ch === ' ' && next === ' ') {
+              flush();
+              while (text[i + 1] === ' ') i++;
+              continue;
+            }
+            if (ch === '・') {
+              // 文頭・句点直後・スペース直後の中黒は箇条書き区切りとして分割
+              if (buf.trim().length > 0) flush();
+              continue;
+            }
+            if (ch === '。' || ch === '！') {
+              buf += ch;
+              flush();
+              continue;
+            }
+          }
+          buf += ch;
+        }
+        flush();
+
+        // 括弧だけで始まる補足文（例：(大体上回っていて一部が水になっている)）は直前の文に結合
+        const merged = [];
+        chunks.forEach(item => {
+          if (/^[\(（]/.test(item) && merged.length > 0) {
+            merged[merged.length - 1] = `${merged[merged.length - 1]} ${item}`;
+          } else {
+            merged.push(item);
+          }
+        });
+        return merged;
+      }
+
+      /**
+       * 原文1文を「あるあるミス」「以前足りていなかった知識」「解く際に意識すべきこと」の3カテゴリに自動分類
+       */
+      function classifyMemoSentence(phrase) {
+        const scores = { mistake: 0, knowledge: 0, mindset: 0 };
+
+        const mistakeRules = [
+          /ミス|失点|間違え|読み間違|勘違|見落|読み落|マーク忘れ|気づけなかった|気づかず|端折ったら|忘れてた|忘れて|失態|無駄にした|手こずって|時間がかかりすぎる|ぼーっとして|ありえない|敗因|ヘマ|しまった|取ってしま|解いてしま|選んでしま|進んでしま|思ってしま|解いてた|使って解いて|別にして答える|写し直すから/g
+        ];
+        const knowledgeRules = [
+          /とは|は、|は「|＝|記号|定義|公式|平均|二等分線|単位ベクトル|係数0|導体|焦点距離|飽和蒸気圧|凝固熱|ふたまた試験管|吸蔵イオン|単位格子|空集合|部分集合|常用対数|誤差|因数定理|変曲点|平行移動|cosがsin|解法を習得していなかった|理解していなかった|演習が足りてない|苦手なので|訳すべきだった|と訳す|で求められる|で表せる|とみなすことができる|という意図がある/g
+        ];
+        const mindsetRules = [
+          /意識|チェック|癖つける|癖をつけ|ようにする|徹底|確認する|確認|飛ばす|探す|区切って|まず|初めに|先に|予想しながら|考えながら|考えて解く|対応させながら|代入して|書き直す|書くようにする|選択してよい|鉄則|注意|絶対に|崩さず|戦略|時間配分|巻けるので大丈夫|指標だと思う|しない。$|解く！$|飛ばす！$/g
+        ];
+
+        mistakeRules.forEach(re => { const m = phrase.match(re); if (m) scores.mistake += m.length * 2; });
+        knowledgeRules.forEach(re => { const m = phrase.match(re); if (m) scores.knowledge += m.length * 2; });
+        mindsetRules.forEach(re => { const m = phrase.match(re); if (m) scores.mindset += m.length * 2; });
+
+        // 文末ニュアンスによるタイブレーク補正
+        if (/(する|つける|探す|飛ばす|解く|書く|選ぶ|よい|注意|鉄則)[。！]?$/.test(phrase)) scores.mindset += 1;
+        if (/(失点|ミス|しまった|間違えた|敗因|無駄にした)[。！]?$/.test(phrase)) scores.mistake += 1;
+        if (/(記号|発熱|反応|負|係数0|平均|sin|できる|数える)[。！]?$/.test(phrase)) scores.knowledge += 1;
+
+        if (scores.mistake >= scores.knowledge && scores.mistake >= scores.mindset && scores.mistake > 0) return 'mistake';
+        if (scores.knowledge >= scores.mindset && scores.knowledge > 0) return 'knowledge';
+        return 'mindset';
+      }
+
+      function makeMemoItemKey(subId, phrase) {
+        const norm = phrase.replace(/[\s　、。,.!！?？・「」『』（）()\[\]]/g, '').toLowerCase();
+        return `${subId}::${norm}`;
+      }
+
+      function buildMemoReviewData() {
+        const meta = state.memoReviewMeta || { overrides: {}, pinned: {}, checked: {}, hidden: {} };
+        const groups = {};
+        state.settings.subjects.forEach(sub => {
+          groups[sub.id] = { id: sub.id, name: sub.name, itemsMap: new Map() };
+        });
+        groups.overall = { id: 'overall', name: '総合メモ', itemsMap: new Map() };
+
+        const sortedRecs = [...state.records].sort((a, b) => b.date.localeCompare(a.date));
+
+        const addPhrase = (subId, phrase, rec) => {
+          if (!groups[subId]) return;
+          const key = makeMemoItemKey(subId, phrase);
+          if (key.endsWith('::')) return;
+          if (!groups[subId].itemsMap.has(key)) {
+            const autoCat = classifyMemoSentence(phrase);
+            const cat = meta.overrides[key] || autoCat;
+            groups[subId].itemsMap.set(key, {
+              key,
+              subjectId: subId,
+              text: phrase,
+              category: cat,
+              pinned: !!meta.pinned[key],
+              checked: !!meta.checked[key],
+              hidden: !!meta.hidden[key],
+              sources: []
+            });
+          }
+          const item = groups[subId].itemsMap.get(key);
+          if (!item.sources.some(s => s.recId === rec.id)) {
+            item.sources.push({ recId: rec.id, date: rec.date.slice(5).replace('-', '/'), material: rec.material });
+          }
+        };
+
+        sortedRecs.forEach(rec => {
+          if (rec.memos) {
+            state.settings.subjects.forEach(sub => {
+              const raw = rec.memos[sub.id];
+              if (raw && raw.trim()) {
+                splitMemoTextAccurately(raw).forEach(p => addPhrase(sub.id, p, rec));
+              }
+            });
+          }
+          if (rec.overallMemo && rec.overallMemo.trim()) {
+            splitMemoTextAccurately(rec.overallMemo).forEach(p => addPhrase('overall', p, rec));
+          }
+        });
+
+        const orderedIds = [...state.settings.subjects.map(s => s.id), 'overall'];
+        let totalVisible = 0;
+        let totalHidden = 0;
+        const list = orderedIds.map(id => {
+          const g = groups[id];
+          const all = Array.from(g.itemsMap.values());
+          const visible = all.filter(it => !it.hidden);
+          totalVisible += visible.length;
+          totalHidden += (all.length - visible.length);
+          visible.sort((a, b) => {
+            if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+            return b.sources.length - a.sources.length;
+          });
+          return { id: g.id, name: g.name, items: visible };
+        });
+
+        return { groups: list, totalVisible, totalHidden };
+      }
+
+      function renderMemoSubTab() {
+        const { groups, totalVisible, totalHidden } = buildMemoReviewData();
+
+        // 科目フィルターピル（件数バッジ付き）
+        const pillsEl = document.getElementById('memo-subject-pills');
+        const allPillActive = currentMemoSubjectFilter === 'all';
+        let pillsHtml = `<button type="button" data-action="select-memo-subject" data-val="all" class="shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-xl border transition ${allPillActive ? 'bg-navy-900 text-white border-navy-900 shadow-sm' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'}">全科目 <span class="opacity-80">(${totalVisible})</span></button>`;
+
+        groups.forEach(g => {
+          if (g.items.length === 0) return;
+          const active = currentMemoSubjectFilter === g.id;
+          pillsHtml += `<button type="button" data-action="select-memo-subject" data-val="${escapeHtml(g.id)}" class="shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-xl border transition ${active ? 'bg-navy-900 text-white border-navy-900 shadow-sm' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'}">${escapeHtml(g.name)} <span class="opacity-80">(${g.items.length})</span></button>`;
+        });
+        pillsEl.innerHTML = pillsHtml;
+
+        // 重要・未チェックフィルタ見た目更新
+        const pinBtn = document.getElementById('memo-filter-pinned');
+        pinBtn.className = memoFilterPinnedOnly
+          ? 'text-[11px] font-bold px-2.5 py-1.5 rounded-xl border bg-amber-500 text-white border-amber-500 shadow-sm transition'
+          : 'text-[11px] font-bold px-2.5 py-1.5 rounded-xl border bg-slate-50 text-slate-600 border-slate-200 transition';
+
+        const unchkBtn = document.getElementById('memo-filter-unchecked');
+        unchkBtn.className = memoFilterUncheckedOnly
+          ? 'text-[11px] font-bold px-2.5 py-1.5 rounded-xl border bg-blue-600 text-white border-blue-600 shadow-sm transition'
+          : 'text-[11px] font-bold px-2.5 py-1.5 rounded-xl border bg-slate-50 text-slate-600 border-slate-200 transition';
+
+        // 非表示バー
+        const hiddenBar = document.getElementById('memo-hidden-bar');
+        if (totalHidden > 0) {
+          hiddenBar.classList.remove('hidden');
+          document.getElementById('memo-hidden-count-text').textContent = `非表示のメモが ${totalHidden} 件あります`;
+        } else {
+          hiddenBar.classList.add('hidden');
+        }
+
+        const container = document.getElementById('memo-summary-container');
+        if (totalVisible === 0 && totalHidden === 0) {
+          container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center border border-slate-200 text-xs text-slate-400">まだ反省メモがありません。演習記録の「科目の反省メモ」を入力するとここに自動集約されます。</div>`;
+          return;
+        }
+
+        const targetGroups = currentMemoSubjectFilter === 'all'
+          ? groups.filter(g => g.items.length > 0)
+          : groups.filter(g => g.id === currentMemoSubjectFilter);
+
+        const cardsHtml = targetGroups.map(group => {
+          const filtered = group.items.filter(it => {
+            if (memoFilterPinnedOnly && !it.pinned) return false;
+            if (memoFilterUncheckedOnly && it.checked) return false;
+            return true;
+          });
+          if (filtered.length === 0) return '';
+
+          const catBlocks = MEMO_CATEGORIES.map(cat => {
+            const catItems = filtered.filter(it => it.category === cat.id);
+            if (catItems.length === 0) return '';
+
+            const rows = catItems.map(it => {
+              const countBadge = it.sources.length > 1
+                ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700 shrink-0">×${it.sources.length}</span>`
+                : '';
+              const sourceHtml = it.sources.map(src =>
+                `<button type="button" data-action="open-detail" data-id="${escapeHtml(src.recId)}" class="text-[10px] text-slate-400 hover:text-blue-600 underline decoration-slate-300">${escapeHtml(src.date)} ${escapeHtml(src.material)}</button>`
+              ).join('<span class="text-[10px] text-slate-300 mx-1">/</span>');
+
+              const catPill = (targetCat, label) => {
+                const isCur = it.category === targetCat;
+                return `<button type="button" data-action="memo-set-cat" data-key="${escapeHtml(it.key)}" data-cat="${targetCat}" class="text-[10px] font-bold px-2 py-0.5 rounded-md border transition ${isCur ? 'bg-navy-900 text-white border-navy-900' : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-100'}">${label}</button>`;
+              };
+
+              return `
+                <div class="p-2.5 rounded-xl border transition ${it.checked ? 'bg-emerald-50/50 border-emerald-200' : (it.pinned ? 'bg-amber-50/50 border-amber-300' : 'bg-white border-slate-200')} space-y-2">
+                  <div class="flex items-start gap-2">
+                    <input type="checkbox" ${it.checked ? 'checked' : ''} data-action="memo-toggle-check" data-key="${escapeHtml(it.key)}" class="mt-0.5 w-4 h-4 rounded text-emerald-600 shrink-0 cursor-pointer">
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-start justify-between gap-1.5">
+                        <p class="text-xs font-bold leading-relaxed break-words ${it.checked ? 'line-through text-slate-400' : 'text-navy-900'}">${escapeHtml(it.text)}</p>
+                        <div class="flex items-center gap-1 shrink-0">
+                          ${countBadge}
+                          <button type="button" data-action="memo-toggle-pin" data-key="${escapeHtml(it.key)}" class="px-1 py-0.5 rounded leading-none text-sm ${it.pinned ? 'text-amber-500' : 'text-slate-300 hover:text-amber-400'}" title="最重要ピン留め">${it.pinned ? '★' : '☆'}</button>
+                        </div>
+                      </div>
+                      <div class="flex flex-wrap items-center justify-between gap-1.5 mt-1.5 pt-1.5 border-t border-slate-100">
+                        <div class="flex flex-wrap items-center">${sourceHtml}</div>
+                        <div class="flex items-center gap-1 shrink-0">
+                          ${catPill('mistake', 'ミス')}
+                          ${catPill('knowledge', '知識')}
+                          ${catPill('mindset', '意識')}
+                          <button type="button" data-action="memo-hide" data-key="${escapeHtml(it.key)}" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md border bg-white text-slate-400 border-slate-200 hover:text-rose-600 hover:border-rose-200">非表示</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('');
+
+            return `
+              <div class="rounded-xl border p-2.5 space-y-2 ${cat.boxCls}">
+                <div class="text-[11px] font-extrabold ${cat.headerCls} flex items-center gap-1">
+                  <span>${cat.icon}</span>
+                  <span>${cat.label}</span>
+                  <span class="text-[10px] font-normal text-slate-400">(${catItems.length})</span>
+                </div>
+                <div class="space-y-2">${rows}</div>
+              </div>
+            `;
+          }).filter(Boolean).join('');
+
+          return `
+            <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                <span class="text-xs font-extrabold text-white bg-navy-900 px-2.5 py-1 rounded-lg">${escapeHtml(group.name)}</span>
+                <span class="text-[10px] font-bold text-slate-400">${filtered.length}項目</span>
+              </div>
+              <div class="space-y-2.5">${catBlocks}</div>
+            </div>
+          `;
+        }).filter(Boolean).join('');
+
+        container.innerHTML = cardsHtml || `<div class="bg-white rounded-2xl p-6 text-center border border-slate-200 text-xs text-slate-400">選択した条件に一致する反省メモはありません。</div>`;
+      }
+
+      function copyMemoAiOrganizePrompt() {
+        const sortedRecs = [...state.records].sort((a, b) => a.date.localeCompare(b.date));
+        const targetSubs = currentMemoSubjectFilter === 'all'
+          ? [...state.settings.subjects, { id: 'overall', name: '総合メモ' }]
+          : (currentMemoSubjectFilter === 'overall'
+            ? [{ id: 'overall', name: '総合メモ' }]
+            : state.settings.subjects.filter(s => s.id === currentMemoSubjectFilter));
+
+        const blocks = [];
+        targetSubs.forEach(sub => {
+          const entries = [];
+          sortedRecs.forEach(rec => {
+            const text = sub.id === 'overall'
+              ? (rec.overallMemo || '').trim()
+              : ((rec.memos && rec.memos[sub.id]) ? rec.memos[sub.id].trim() : '');
+            if (text) entries.push(`  - [${rec.date} ${rec.material}] ${text}`);
+          });
+          if (entries.length > 0) blocks.push(`■ ${sub.name}\n${entries.join('\n')}`);
+        });
+
+        if (blocks.length === 0) {
+          showToast('コピー対象の反省メモがありません');
+          return;
+        }
+
+        const prompt = [
+          '以下の反省メモ原文のみに厳密に準拠し、創作や一般論を一切加えずに、各科目の「あるあるミス」「以前足りていなかった知識」「解く際に意識すべきこと」に整理して箇条書きでまとめてください。',
+          '（該当記述がないカテゴリは「記載なし」とし、重複内容は統合してください。）',
+          '',
+          '【反省メモ原文】',
+          ...blocks
+        ].join('\n');
+
+        copyTextToClipboard(prompt, '反省メモ整理用プロンプトをコピーしました');
+      }
+
+      // ==================== タブ3：弱点・計画 ====================
+      function renderPlanTab() {
+        const subSel = document.getElementById('weakness-subject');
+        const cur = subSel.value;
+        subSel.innerHTML = state.settings.subjects.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join('');
+        if (cur) subSel.value = cur;
+
+        const filter = document.getElementById('weakness-filter').value;
+        const filtered = state.weaknesses.filter(w => filter === 'all' ? true : !(w.step1 && w.step2 && w.step3));
+        const listEl = document.getElementById('weakness-list');
+
+        listEl.innerHTML = filtered.length === 0
+          ? `<p class="text-xs text-slate-400 text-center py-4">表示する弱点項目はありません。</p>`
+          : filtered.map(w => {
+            const sub = state.settings.subjects.find(s => s.id === w.subjectId);
+            const done = w.step1 && w.step2 && w.step3;
+            return `
+              <div class="p-3 rounded-xl border ${done ? 'bg-emerald-50/50 border-emerald-200' : 'bg-white border-slate-200'} shadow-sm space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 mb-0.5">
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-navy-900 text-white">${escapeHtml(sub ? sub.name : '全般')}</span>
+                      ${done ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-700">克服済</span>' : ''}
+                    </div>
+                    <p class="text-xs font-bold text-navy-900 break-words">${escapeHtml(w.topic)}</p>
+                  </div>
+                  <button type="button" data-action="delete-weakness" data-id="${escapeHtml(w.id)}" class="text-slate-300 hover:text-rose-500 p-1 shrink-0"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button type="button" data-action="toggle-weakness-step" data-id="${escapeHtml(w.id)}" data-field="step1" class="text-[10px] font-bold py-1.5 rounded-lg border ${w.step1 ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 text-slate-600 border-slate-200'}">①「?」確認</button>
+                  <button type="button" data-action="toggle-weakness-step" data-id="${escapeHtml(w.id)}" data-field="step2" class="text-[10px] font-bold py-1.5 rounded-lg border ${w.step2 ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 text-slate-600 border-slate-200'}">②解説熟読</button>
+                  <button type="button" data-action="toggle-weakness-step" data-id="${escapeHtml(w.id)}" data-field="step3" class="text-[10px] font-bold py-1.5 rounded-lg border ${w.step3 ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 text-slate-600 border-slate-200'}">③参考書穴埋</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+        document.getElementById('checklist-container').innerHTML = state.checklists.map(c => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${c.checked ? 'bg-emerald-50/50 border-emerald-200' : 'bg-slate-50 border-slate-200'}">
+            <label class="flex items-center gap-2.5 flex-1 min-w-0 cursor-pointer">
+              <input type="checkbox" ${c.checked ? 'checked' : ''} data-action="toggle-checklist" data-id="${escapeHtml(c.id)}" class="w-4 h-4 rounded text-emerald-600 shrink-0">
+              <span class="text-xs font-medium break-words ${c.checked ? 'line-through text-slate-400' : 'text-navy-900'}">${escapeHtml(c.text)}</span>
+            </label>
+            <button type="button" data-action="delete-checklist" data-id="${escapeHtml(c.id)}" class="text-slate-300 hover:text-rose-500 p-1 shrink-0"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+        `).join('');
+        safeCreateIcons();
+      }
+
+      // ==================== タブ4：目標・設定 ====================
+      function renderSettingsTab() {
+        document.getElementById('setting-determination').value = state.settings.determination || '';
+        document.getElementById('setting-show-banner').checked = !!state.settings.showDeterminationBanner;
+        document.getElementById('setting-school').value = state.settings.schoolName || '';
+        document.getElementById('setting-social-type').value = state.settings.socialType || 'pub_eth';
+        document.getElementById('setting-cutoff').value = state.settings.cutoffScore;
+        document.getElementById('setting-target-count').value = state.settings.targetCount;
+        document.getElementById('setting-target-date').value = state.settings.targetDate;
+
+        document.getElementById('setting-subjects-list').innerHTML = state.settings.subjects.map((sub, idx) => `
+          <div class="grid grid-cols-12 gap-1.5 items-center bg-slate-50 p-2 rounded-xl border border-slate-200">
+            <div class="col-span-5"><input type="text" data-idx="${idx}" data-field="name" value="${escapeHtml(sub.name)}" class="sub-setting-inp sm-compact w-full font-bold bg-white border border-slate-200 rounded-lg px-2 py-1"></div>
+            <div class="col-span-3 flex items-center gap-1"><span class="text-[10px] text-slate-400 shrink-0">満点</span><input type="number" data-action="preview-settings-total" data-idx="${idx}" data-field="max" value="${sub.max}" class="sub-setting-inp sm-compact w-full font-bold text-right bg-white border border-slate-200 rounded-lg px-1.5 py-1"></div>
+            <div class="col-span-4 flex items-center gap-1"><span class="text-[10px] text-blue-600 font-bold shrink-0">目標</span><input type="number" data-action="preview-settings-total" data-idx="${idx}" data-field="target" value="${sub.target}" class="sub-setting-inp sm-compact w-full font-extrabold text-right text-blue-700 bg-blue-50 border border-blue-200 rounded-lg px-1.5 py-1"></div>
+          </div>
+        `).join('');
+        updateSettingsTotalPreview();
+      }
+
+      function updateSettingsTotalPreview() {
+        let t = 0, m = 0;
+        document.querySelectorAll('.sub-setting-inp[data-field="target"]').forEach(el => t += Number(el.value) || 0);
+        document.querySelectorAll('.sub-setting-inp[data-field="max"]').forEach(el => m += Number(el.value) || 0);
+        document.getElementById('setting-total-target').textContent = t;
+        document.getElementById('setting-total-max').textContent = m;
+      }
+
+      function saveSettingsFromForm(notify = false) {
+        state.settings.determination = document.getElementById('setting-determination').value;
+        state.settings.showDeterminationBanner = document.getElementById('setting-show-banner').checked;
+        state.settings.schoolName = document.getElementById('setting-school').value.trim();
+        state.settings.cutoffScore = Number(document.getElementById('setting-cutoff').value) || 780;
+        state.settings.targetCount = Number(document.getElementById('setting-target-count').value) || 10;
+        state.settings.targetDate = document.getElementById('setting-target-date').value || '2027-01-16';
+        document.querySelectorAll('.sub-setting-inp').forEach(el => {
+          const i = Number(el.dataset.idx), f = el.dataset.field;
+          if (state.settings.subjects[i]) {
+            state.settings.subjects[i][f] = f === 'name' ? el.value.trim() : (Number(el.value) || 0);
+          }
+        });
+        saveState();
+        renderHeader();
+        if (notify) showToast('設定を保存しました');
+      }
+
+      // ==================== 全体再描画 ====================
+      function renderAll() {
+        renderHeader();
+        if (currentTab === 'sheet') renderSheetTab();
+        if (currentTab === 'analysis') renderAnalysisTab();
+        if (currentTab === 'plan') renderPlanTab();
+        if (currentTab === 'settings') renderSettingsTab();
+        safeCreateIcons();
+      }
+
+      // ==================== 一括イベント委譲（バグ・クリック不能の根絶） ====================
+      document.addEventListener('click', function (e) {
+        const el = e.target.closest('[data-action]');
+        if (!el) return;
+        const action = el.dataset.action;
+
+        switch (action) {
+          case 'switch-tab':
+            switchTab(el.dataset.val);
+            break;
+          case 'set-sheet-view':
+            setSheetView(el.dataset.val);
+            break;
+          case 'open-record-modal':
+            openRecordModal(null);
+            break;
+          case 'open-detail':
+            openDetailModal(el.dataset.id);
+            break;
+          case 'open-ai-prompt':
+            e.stopPropagation();
+            openAiPromptModal(el.dataset.id);
+            break;
+          case 'open-ai-prompt-from-detail':
+            closeModal('modal-detail');
+            openAiPromptModal(el.dataset.id);
+            break;
+          case 'edit-record':
+            closeModal('modal-detail');
+            openRecordModal(el.dataset.id);
+            break;
+          case 'delete-record': {
+            const rec = state.records.find(r => r.id === el.dataset.id);
+            if (!rec) return;
+            showConfirm('記録を削除', `「${rec.material}（${rec.date}）」を削除しますか？`, () => {
+              state.records = state.records.filter(r => r.id !== rec.id);
+              saveState();
+              closeModal('modal-detail');
+              renderAll();
+              showToast('記録を削除しました');
+            });
+            break;
+          }
+          case 'close-modal':
+            closeModal(el.dataset.val);
+            break;
+          case 'confirm-ok':
+            closeModal('modal-confirm');
+            if (typeof pendingConfirmCallback === 'function') {
+              const fn = pendingConfirmCallback;
+              pendingConfirmCallback = null;
+              fn();
+            }
+            break;
+          case 'pick-material':
+            document.getElementById('rec-material').value = el.dataset.val;
+            break;
+          case 'toggle-sub-acc': {
+            const subId = el.dataset.sub;
+            const body = document.getElementById(`acc-body-${subId}`);
+            const arrow = document.getElementById(`acc-arrow-${subId}`);
+            if (body && arrow) {
+              const hidden = body.classList.contains('hidden');
+              body.classList.toggle('hidden');
+              arrow.textContent = hidden ? '▴' : '▾';
+            }
+            break;
+          }
+          case 'add-q-row': {
+            const subId = el.dataset.sub;
+            const preset = getPresetForSubject(subId);
+            const nextNum = (formDetailsDraft[subId]?.length || 0) + 1;
+            formDetailsDraft[subId].push({
+              qName: `第${nextNum}問`,
+              topic: preset.topics[0] || 'その他',
+              score: '',
+              max: 15,
+              time: '',
+              targetTime: 10,
+              excluded: false
+            });
+            renderQuestionRows(subId);
+            break;
+          }
+          case 'toggle-detail-exp': {
+            const row = document.getElementById(`detail-exp-${el.dataset.sub}`);
+            if (row) row.classList.toggle('hidden');
+            break;
+          }
+          case 'select-ai-difficulty':
+            selectedAiDifficulty = el.dataset.val;
+            renderAiDifficultyChips();
+            refreshAiPromptText();
+            break;
+          case 'copy-ai-prompt': {
+            const txt = document.getElementById('ai-prompt-output').value;
+            if (txt.trim()) copyTextToClipboard(txt, 'AI分析用プロンプトをコピーしました');
+            break;
+          }
+          case 'set-analysis-subtab':
+            setAnalysisSubTab(el.dataset.val);
+            break;
+          case 'quick-add-weakness': {
+            const subId = el.dataset.sub;
+            const topic = el.dataset.val;
+            if (state.weaknesses.some(w => w.subjectId === subId && w.topic === topic)) {
+              showToast('すでに弱点リストに登録済みです');
+            } else {
+              state.weaknesses.unshift({ id: 'w_' + Date.now(), subjectId: subId, topic, step1: false, step2: false, step3: false });
+              saveState();
+              showToast(`「${topic}」を弱点リストに追加しました`);
+            }
+            break;
+          }
+          case 'select-memo-subject':
+            currentMemoSubjectFilter = el.dataset.val;
+            renderMemoSubTab();
+            break;
+          case 'toggle-memo-filter':
+            if (el.dataset.val === 'pinned') memoFilterPinnedOnly = !memoFilterPinnedOnly;
+            if (el.dataset.val === 'unchecked') memoFilterUncheckedOnly = !memoFilterUncheckedOnly;
+            renderMemoSubTab();
+            break;
+          case 'reset-memo-checks':
+            state.memoReviewMeta.checked = {};
+            saveState();
+            renderMemoSubTab();
+            showToast('演習前チェックをすべて解除しました');
+            break;
+          case 'memo-set-cat':
+            state.memoReviewMeta.overrides[el.dataset.key] = el.dataset.cat;
+            saveState();
+            renderMemoSubTab();
+            break;
+          case 'memo-toggle-pin':
+            if (state.memoReviewMeta.pinned[el.dataset.key]) delete state.memoReviewMeta.pinned[el.dataset.key];
+            else state.memoReviewMeta.pinned[el.dataset.key] = true;
+            saveState();
+            renderMemoSubTab();
+            break;
+          case 'memo-hide':
+            state.memoReviewMeta.hidden[el.dataset.key] = true;
+            saveState();
+            renderMemoSubTab();
+            showToast('メモを非表示にしました');
+            break;
+          case 'restore-hidden-memos':
+            state.memoReviewMeta.hidden = {};
+            saveState();
+            renderMemoSubTab();
+            showToast('非表示のメモを再表示しました');
+            break;
+          case 'copy-memo-ai-prompt':
+            copyMemoAiOrganizePrompt();
+            break;
+          case 'toggle-weakness-step': {
+            const w = state.weaknesses.find(x => x.id === el.dataset.id);
+            if (w) {
+              w[el.dataset.field] = !w[el.dataset.field];
+              saveState();
+              renderPlanTab();
+            }
+            break;
+          }
+          case 'delete-weakness':
+            state.weaknesses = state.weaknesses.filter(x => x.id !== el.dataset.id);
+            saveState();
+            renderPlanTab();
+            break;
+          case 'delete-checklist':
+            state.checklists = state.checklists.filter(x => x.id !== el.dataset.id);
+            saveState();
+            renderPlanTab();
+            break;
+          case 'reset-daily-checks':
+            state.checklists.forEach(c => { c.checked = false; });
+            saveState();
+            renderPlanTab();
+            showToast('チェックを全解除しました');
+            break;
+          case 'save-settings-manual':
+            saveSettingsFromForm(true);
+            break;
+          case 'copy-backup-json':
+            copyTextToClipboard(JSON.stringify(state, null, 2), 'バックアップJSONをコピーしました');
+            break;
+          case 'download-backup-json': {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `kyotsu_sheet_backup_${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('バックアップファイルを保存しました');
+            break;
+          }
+          case 'open-import-modal':
+            document.getElementById('import-textarea').value = '';
+            document.getElementById('import-file').value = '';
+            openModal('modal-import');
+            break;
+          case 'execute-import-json': {
+            const raw = document.getElementById('import-textarea').value.trim();
+            if (!raw) return;
+            try {
+              const parsed = JSON.parse(raw);
+              if (!parsed.settings || !Array.isArray(parsed.records)) throw new Error('invalid');
+              const def = getDefaultState();
+              state = {
+                settings: { ...def.settings, ...parsed.settings },
+                records: parsed.records,
+                weaknesses: Array.isArray(parsed.weaknesses) ? parsed.weaknesses : [],
+                checklists: Array.isArray(parsed.checklists) ? parsed.checklists : def.checklists,
+                memoReviewMeta: normalizeMemoMeta(parsed)
+              };
+              saveState();
+              closeModal('modal-import');
+              renderAll();
+              showToast('データを復元しました');
+            } catch (err) {
+              showToast('JSONの形式が正しくありません');
+            }
+            break;
+          }
+          case 'confirm-reset-all':
+            showConfirm('全データを初期化', '保存されているデータを初期化し、初期データ状態に戻します。よろしいですか？', () => {
+              localStorage.removeItem(STORAGE_KEY);
+              state = getDefaultState();
+              saveState();
+              renderAll();
+              showToast('初期データに戻しました');
+            });
+            break;
+        }
+      });
+
+      document.addEventListener('change', function (e) {
+        const el = e.target.closest('[data-action]');
+        if (!el) return;
+        const action = el.dataset.action;
+
+        switch (action) {
+          case 'change-trend-filter':
+            renderTrendSubTab();
+            break;
+          case 'change-topic-filter':
+            renderTopicSubTab();
+            break;
+          case 'change-weakness-filter':
+            renderPlanTab();
+            break;
+          case 'toggle-checklist': {
+            const c = state.checklists.find(x => x.id === el.dataset.id);
+            if (c) { c.checked = el.checked; saveState(); renderPlanTab(); }
+            break;
+          }
+          case 'memo-toggle-check':
+            if (el.checked) state.memoReviewMeta.checked[el.dataset.key] = true;
+            else delete state.memoReviewMeta.checked[el.dataset.key];
+            saveState();
+            renderMemoSubTab();
+            break;
+          case 'refresh-ai-prompt':
+            refreshAiPromptText();
+            break;
+          case 'save-settings-auto':
+            saveSettingsFromForm(false);
+            break;
+          case 'change-social-subject': {
+            const type = el.value;
+            state.settings.socialType = type;
+            const preset = SOCIAL_PRESETS[type];
+            const socSub = state.settings.subjects.find(s => s.id === 'soc');
+            if (socSub && preset) socSub.name = preset.name;
+            saveState();
+            renderSettingsTab();
+            renderHeader();
+            showToast(`社会科目を「${preset.name}」に変更しました`);
+            break;
+          }
+          case 'import-file-change': {
+            const f = el.files && el.files[0];
+            if (!f) return;
+            const r = new FileReader();
+            r.onload = ev => { document.getElementById('import-textarea').value = ev.target.result; };
+            r.readAsText(f);
+            break;
+          }
+          case 'q-field': {
+            const subId = el.dataset.sub;
+            const idx = Number(el.dataset.idx);
+            const field = el.dataset.field;
+            const q = formDetailsDraft[subId] && formDetailsDraft[subId][idx];
+            if (!q) return;
+            if (field === 'excluded') {
+              q.excluded = el.checked;
+              renderQuestionRows(subId);
+            } else if (field === 'topic' || field === 'qName') {
+              q[field] = el.value;
+            }
+            syncSubjectFromDetails(subId, true);
+            break;
+          }
+        }
+      });
+
+      document.addEventListener('input', function (e) {
+        const el = e.target.closest('[data-action]');
+        if (!el) return;
+        const action = el.dataset.action;
+
+        if (action === 'live-score-input') {
+          updateLiveFormCalc();
+        } else if (action === 'refresh-ai-prompt') {
+          refreshAiPromptText();
+        } else if (action === 'preview-settings-total') {
+          updateSettingsTotalPreview();
+        } else if (action === 'q-field') {
+          const subId = el.dataset.sub;
+          const idx = Number(el.dataset.idx);
+          const field = el.dataset.field;
+          const q = formDetailsDraft[subId] && formDetailsDraft[subId][idx];
+          if (!q) return;
+          if (field === 'max') q.max = Number(el.value) || 0;
+          else if (field === 'score' || field === 'time') q[field] = el.value;
+          syncSubjectFromDetails(subId, true);
+        }
+      });
+
+      document.addEventListener('submit', function (e) {
+        const form = e.target.closest('form[data-action]');
+        if (!form) return;
+        e.preventDefault();
+        const action = form.dataset.action;
+
+        if (action === 'save-record') {
+          saveRecord();
+        } else if (action === 'add-weakness') {
+          const inp = document.getElementById('weakness-topic');
+          if (!inp.value.trim()) return;
+          state.weaknesses.unshift({
+            id: 'w_' + Date.now(),
+            subjectId: document.getElementById('weakness-subject').value,
+            topic: inp.value.trim(),
+            step1: false,
+            step2: false,
+            step3: false
+          });
+          inp.value = '';
+          saveState();
+          renderPlanTab();
+          showToast('弱点リストに追加しました');
+        } else if (action === 'add-checklist') {
+          const inp = document.getElementById('checklist-input');
+          if (!inp.value.trim()) return;
+          state.checklists.push({ id: 'c_' + Date.now(), text: inp.value.trim(), checked: false });
+          inp.value = '';
+          saveState();
+          renderPlanTab();
+        }
+      });
+
+      window.addEventListener('DOMContentLoaded', () => {
+        renderAll();
+      });
+    })();
+  </script>
+</body>
+</html>
